@@ -346,57 +346,58 @@ namespace Zitadel.Text.V1 {
             "ZRIqCgtkZXNjcmlwdGlvbhgCIAEoCUII+kIFcgMY9ANSC2Rlc2NyaXB0aW9u",
             "EjUKEmNhbmNlbF9idXR0b25fdGV4dBgDIAEoCUIH+kIEcgIYZFIQY2FuY2Vs",
             "QnV0dG9uVGV4dBIxChBuZXh0X2J1dHRvbl90ZXh0GAQgASgJQgf6QgRyAhhk",
-            "Ug5uZXh0QnV0dG9uVGV4dCL5AwoeRXh0ZXJuYWxVc2VyTm90Rm91bmRTY3Jl",
+            "Ug5uZXh0QnV0dG9uVGV4dCKzBAoeRXh0ZXJuYWxVc2VyTm90Rm91bmRTY3Jl",
             "ZW5UZXh0Eh4KBXRpdGxlGAEgASgJQgj6QgVyAxjIAVIFdGl0bGUSKgoLZGVz",
-            "Y3JpcHRpb24YAiABKAlCCPpCBXIDGPQDUgtkZXNjcmlwdGlvbhIxChBsaW5r",
-            "X2J1dHRvbl90ZXh0GAMgASgJQgf6QgRyAhhkUg5saW5rQnV0dG9uVGV4dBJC",
-            "ChlhdXRvX3JlZ2lzdGVyX2J1dHRvbl90ZXh0GAQgASgJQgf6QgRyAhhkUhZh",
-            "dXRvUmVnaXN0ZXJCdXR0b25UZXh0EjsKFXRvc19hbmRfcHJpdmFjeV9sYWJl",
-            "bBgFIAEoCUII+kIFcgMYyAFSEnRvc0FuZFByaXZhY3lMYWJlbBIpCgt0b3Nf",
-            "Y29uZmlybRgGIAEoCUII+kIFcgMYyAFSCnRvc0NvbmZpcm0SLAoNdG9zX2xp",
-            "bmtfdGV4dBgHIAEoCUII+kIFcgMYyAFSC3Rvc0xpbmtUZXh0EjQKEXByaXZh",
-            "Y3lfbGlua190ZXh0GAggASgJQgj6QgVyAxjIAVIPcHJpdmFjeUxpbmtUZXh0",
-            "EjEKD3ByaXZhY3lfY29uZmlybRgKIAEoCUII+kIFcgMYyAFSDnByaXZhY3lD",
-            "b25maXJtSgQICRAKUg90b3NfY29uZmlybV9hbmQi8gEKFlN1Y2Nlc3NMb2dp",
-            "blNjcmVlblRleHQSHgoFdGl0bGUYASABKAlCCPpCBXIDGMgBUgV0aXRsZRJE",
-            "ChlhdXRvX3JlZGlyZWN0X2Rlc2NyaXB0aW9uGAIgASgJQgj6QgVyAxj0A1IX",
-            "YXV0b1JlZGlyZWN0RGVzY3JpcHRpb24SPgoWcmVkaXJlY3RlZF9kZXNjcmlw",
-            "dGlvbhgDIAEoCUIH+kIEcgIYZFIVcmVkaXJlY3RlZERlc2NyaXB0aW9uEjIK",
-            "EG5leHRfYnV0dG9uX3RleHQYBCABKAlCCPpCBXIDGMgBUg5uZXh0QnV0dG9u",
-            "VGV4dCKYAQoUTG9nb3V0RG9uZVNjcmVlblRleHQSHgoFdGl0bGUYASABKAlC",
-            "CPpCBXIDGMgBUgV0aXRsZRIqCgtkZXNjcmlwdGlvbhgCIAEoCUII+kIFcgMY",
-            "9ANSC2Rlc2NyaXB0aW9uEjQKEWxvZ2luX2J1dHRvbl90ZXh0GAMgASgJQgj6",
-            "QgVyAxjIAVIPbG9naW5CdXR0b25UZXh0IugBCgpGb290ZXJUZXh0EhoKA3Rv",
-            "cxgBIAEoCUII+kIFcgMYyAFSA3RvcxIvCg5wcml2YWN5X3BvbGljeRgDIAEo",
-            "CUII+kIFcgMYyAFSDXByaXZhY3lQb2xpY3kSHAoEaGVscBgFIAEoCUII+kIF",
-            "cgMYyAFSBGhlbHASLQoNc3VwcG9ydF9lbWFpbBgHIAEoCUII+kIFcgMYyAFS",
-            "DHN1cHBvcnRFbWFpbEoECAIQA0oECAQQBUoECAYQB0oECAgQCVIIdG9zX2xp",
-            "bmtSE3ByaXZhY3lfcG9saWN5X2xpbmtSCWhlbHBfbGluayLIAgocUGFzc3dv",
-            "cmRsZXNzUHJvbXB0U2NyZWVuVGV4dBIeCgV0aXRsZRgBIAEoCUII+kIFcgMY",
-            "yAFSBXRpdGxlEioKC2Rlc2NyaXB0aW9uGAIgASgJQgj6QgVyAxj0A1ILZGVz",
-            "Y3JpcHRpb24SMwoQZGVzY3JpcHRpb25faW5pdBgDIAEoCUII+kIFcgMY9ANS",
-            "D2Rlc2NyaXB0aW9uSW5pdBJBChhwYXNzd29yZGxlc3NfYnV0dG9uX3RleHQY",
-            "BCABKAlCB/pCBHICGGRSFnBhc3N3b3JkbGVzc0J1dHRvblRleHQSMQoQbmV4",
-            "dF9idXR0b25fdGV4dBgFIAEoCUIH+kIEcgIYZFIObmV4dEJ1dHRvblRleHQS",
-            "MQoQc2tpcF9idXR0b25fdGV4dBgGIAEoCUIH+kIEcgIYZFIOc2tpcEJ1dHRv",
-            "blRleHQixAIKIlBhc3N3b3JkbGVzc1JlZ2lzdHJhdGlvblNjcmVlblRleHQS",
-            "HgoFdGl0bGUYASABKAlCCPpCBXIDGMgBUgV0aXRsZRIqCgtkZXNjcmlwdGlv",
-            "bhgCIAEoCUII+kIFcgMY9ANSC2Rlc2NyaXB0aW9uEjIKEHRva2VuX25hbWVf",
-            "bGFiZWwYAyABKAlCCPpCBXIDGMgBUg50b2tlbk5hbWVMYWJlbBItCg1ub3Rf",
-            "c3VwcG9ydGVkGAQgASgJQgj6QgVyAxj0A1IMbm90U3VwcG9ydGVkEkQKGnJl",
-            "Z2lzdGVyX3Rva2VuX2J1dHRvbl90ZXh0GAUgASgJQgf6QgRyAhhkUhdyZWdp",
-            "c3RlclRva2VuQnV0dG9uVGV4dBIpCgtlcnJvcl9yZXRyeRgGIAEoCUII+kIF",
-            "cgMY9ANSCmVycm9yUmV0cnkilAIKJlBhc3N3b3JkbGVzc1JlZ2lzdHJhdGlv",
-            "bkRvbmVTY3JlZW5UZXh0Eh4KBXRpdGxlGAEgASgJQgj6QgVyAxjIAVIFdGl0",
-            "bGUSKgoLZGVzY3JpcHRpb24YAiABKAlCCPpCBXIDGPQDUgtkZXNjcmlwdGlv",
-            "bhIxChBuZXh0X2J1dHRvbl90ZXh0GAMgASgJQgf6QgRyAhhkUg5uZXh0QnV0",
-            "dG9uVGV4dBI1ChJjYW5jZWxfYnV0dG9uX3RleHQYBCABKAlCB/pCBHICGGRS",
-            "EGNhbmNlbEJ1dHRvblRleHQSNAoRZGVzY3JpcHRpb25fY2xvc2UYBSABKAlC",
-            "B/pCBHICGGRSEGRlc2NyaXB0aW9uQ2xvc2VCqAEKE2NvbS56aXRhZGVsLnRl",
-            "eHQudjFCCVRleHRQcm90b1ABWihnaXRodWIuY29tL3ppdGFkZWwveml0YWRl",
-            "bC9wa2cvZ3JwYy90ZXh0ogIDWlRYqgIPWml0YWRlbC5UZXh0LlYxygIPWml0",
-            "YWRlbFxUZXh0XFYx4gIbWml0YWRlbFxUZXh0XFYxXEdQQk1ldGFkYXRh6gIR",
-            "Wml0YWRlbDo6VGV4dDo6VjFiBnByb3RvMw=="));
+            "Y3JpcHRpb24YAiABKAlCCPpCBXIDGPQDUgtkZXNjcmlwdGlvbhI4ChNub19v",
+            "cHRpb25fYXZhaWxhYmxlGAsgASgJQgj6QgVyAxj0A1IRbm9PcHRpb25BdmFp",
+            "bGFibGUSMQoQbGlua19idXR0b25fdGV4dBgDIAEoCUIH+kIEcgIYZFIObGlu",
+            "a0J1dHRvblRleHQSQgoZYXV0b19yZWdpc3Rlcl9idXR0b25fdGV4dBgEIAEo",
+            "CUIH+kIEcgIYZFIWYXV0b1JlZ2lzdGVyQnV0dG9uVGV4dBI7ChV0b3NfYW5k",
+            "X3ByaXZhY3lfbGFiZWwYBSABKAlCCPpCBXIDGMgBUhJ0b3NBbmRQcml2YWN5",
+            "TGFiZWwSKQoLdG9zX2NvbmZpcm0YBiABKAlCCPpCBXIDGMgBUgp0b3NDb25m",
+            "aXJtEiwKDXRvc19saW5rX3RleHQYByABKAlCCPpCBXIDGMgBUgt0b3NMaW5r",
+            "VGV4dBI0ChFwcml2YWN5X2xpbmtfdGV4dBgIIAEoCUII+kIFcgMYyAFSD3By",
+            "aXZhY3lMaW5rVGV4dBIxCg9wcml2YWN5X2NvbmZpcm0YCiABKAlCCPpCBXID",
+            "GMgBUg5wcml2YWN5Q29uZmlybUoECAkQClIPdG9zX2NvbmZpcm1fYW5kIvIB",
+            "ChZTdWNjZXNzTG9naW5TY3JlZW5UZXh0Eh4KBXRpdGxlGAEgASgJQgj6QgVy",
+            "AxjIAVIFdGl0bGUSRAoZYXV0b19yZWRpcmVjdF9kZXNjcmlwdGlvbhgCIAEo",
+            "CUII+kIFcgMY9ANSF2F1dG9SZWRpcmVjdERlc2NyaXB0aW9uEj4KFnJlZGly",
+            "ZWN0ZWRfZGVzY3JpcHRpb24YAyABKAlCB/pCBHICGGRSFXJlZGlyZWN0ZWRE",
+            "ZXNjcmlwdGlvbhIyChBuZXh0X2J1dHRvbl90ZXh0GAQgASgJQgj6QgVyAxjI",
+            "AVIObmV4dEJ1dHRvblRleHQimAEKFExvZ291dERvbmVTY3JlZW5UZXh0Eh4K",
+            "BXRpdGxlGAEgASgJQgj6QgVyAxjIAVIFdGl0bGUSKgoLZGVzY3JpcHRpb24Y",
+            "AiABKAlCCPpCBXIDGPQDUgtkZXNjcmlwdGlvbhI0ChFsb2dpbl9idXR0b25f",
+            "dGV4dBgDIAEoCUII+kIFcgMYyAFSD2xvZ2luQnV0dG9uVGV4dCLoAQoKRm9v",
+            "dGVyVGV4dBIaCgN0b3MYASABKAlCCPpCBXIDGMgBUgN0b3MSLwoOcHJpdmFj",
+            "eV9wb2xpY3kYAyABKAlCCPpCBXIDGMgBUg1wcml2YWN5UG9saWN5EhwKBGhl",
+            "bHAYBSABKAlCCPpCBXIDGMgBUgRoZWxwEi0KDXN1cHBvcnRfZW1haWwYByAB",
+            "KAlCCPpCBXIDGMgBUgxzdXBwb3J0RW1haWxKBAgCEANKBAgEEAVKBAgGEAdK",
+            "BAgIEAlSCHRvc19saW5rUhNwcml2YWN5X3BvbGljeV9saW5rUgloZWxwX2xp",
+            "bmsiyAIKHFBhc3N3b3JkbGVzc1Byb21wdFNjcmVlblRleHQSHgoFdGl0bGUY",
+            "ASABKAlCCPpCBXIDGMgBUgV0aXRsZRIqCgtkZXNjcmlwdGlvbhgCIAEoCUII",
+            "+kIFcgMY9ANSC2Rlc2NyaXB0aW9uEjMKEGRlc2NyaXB0aW9uX2luaXQYAyAB",
+            "KAlCCPpCBXIDGPQDUg9kZXNjcmlwdGlvbkluaXQSQQoYcGFzc3dvcmRsZXNz",
+            "X2J1dHRvbl90ZXh0GAQgASgJQgf6QgRyAhhkUhZwYXNzd29yZGxlc3NCdXR0",
+            "b25UZXh0EjEKEG5leHRfYnV0dG9uX3RleHQYBSABKAlCB/pCBHICGGRSDm5l",
+            "eHRCdXR0b25UZXh0EjEKEHNraXBfYnV0dG9uX3RleHQYBiABKAlCB/pCBHIC",
+            "GGRSDnNraXBCdXR0b25UZXh0IsQCCiJQYXNzd29yZGxlc3NSZWdpc3RyYXRp",
+            "b25TY3JlZW5UZXh0Eh4KBXRpdGxlGAEgASgJQgj6QgVyAxjIAVIFdGl0bGUS",
+            "KgoLZGVzY3JpcHRpb24YAiABKAlCCPpCBXIDGPQDUgtkZXNjcmlwdGlvbhIy",
+            "ChB0b2tlbl9uYW1lX2xhYmVsGAMgASgJQgj6QgVyAxjIAVIOdG9rZW5OYW1l",
+            "TGFiZWwSLQoNbm90X3N1cHBvcnRlZBgEIAEoCUII+kIFcgMY9ANSDG5vdFN1",
+            "cHBvcnRlZBJEChpyZWdpc3Rlcl90b2tlbl9idXR0b25fdGV4dBgFIAEoCUIH",
+            "+kIEcgIYZFIXcmVnaXN0ZXJUb2tlbkJ1dHRvblRleHQSKQoLZXJyb3JfcmV0",
+            "cnkYBiABKAlCCPpCBXIDGPQDUgplcnJvclJldHJ5IpQCCiZQYXNzd29yZGxl",
+            "c3NSZWdpc3RyYXRpb25Eb25lU2NyZWVuVGV4dBIeCgV0aXRsZRgBIAEoCUII",
+            "+kIFcgMYyAFSBXRpdGxlEioKC2Rlc2NyaXB0aW9uGAIgASgJQgj6QgVyAxj0",
+            "A1ILZGVzY3JpcHRpb24SMQoQbmV4dF9idXR0b25fdGV4dBgDIAEoCUIH+kIE",
+            "cgIYZFIObmV4dEJ1dHRvblRleHQSNQoSY2FuY2VsX2J1dHRvbl90ZXh0GAQg",
+            "ASgJQgf6QgRyAhhkUhBjYW5jZWxCdXR0b25UZXh0EjQKEWRlc2NyaXB0aW9u",
+            "X2Nsb3NlGAUgASgJQgf6QgRyAhhkUhBkZXNjcmlwdGlvbkNsb3NlQqgBChNj",
+            "b20ueml0YWRlbC50ZXh0LnYxQglUZXh0UHJvdG9QAVooZ2l0aHViLmNvbS96",
+            "aXRhZGVsL3ppdGFkZWwvcGtnL2dycGMvdGV4dKICA1pUWKoCD1ppdGFkZWwu",
+            "VGV4dC5WMcoCD1ppdGFkZWxcVGV4dFxWMeICG1ppdGFkZWxcVGV4dFxWMVxH",
+            "UEJNZXRhZGF0YeoCEVppdGFkZWw6OlRleHQ6OlYxYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Zitadel.V1.ObjectReflection.Descriptor, global::Grpc.Gateway.ProtocGenOpenapiv2.Options.AnnotationsReflection.Descriptor, global::Validate.ValidateReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -430,7 +431,7 @@ namespace Zitadel.Text.V1 {
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Text.V1.RegistrationOrgScreenText), global::Zitadel.Text.V1.RegistrationOrgScreenText.Parser, new[]{ "Title", "Description", "OrgnameLabel", "FirstnameLabel", "LastnameLabel", "UsernameLabel", "EmailLabel", "PasswordLabel", "PasswordConfirmLabel", "TosAndPrivacyLabel", "TosConfirm", "TosLinkText", "PrivacyConfirm", "PrivacyLinkText", "SaveButtonText" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Text.V1.LinkingUserPromptScreenText), global::Zitadel.Text.V1.LinkingUserPromptScreenText.Parser, new[]{ "Title", "Description", "LinkButtonText", "OtherButtonText" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Text.V1.LinkingUserDoneScreenText), global::Zitadel.Text.V1.LinkingUserDoneScreenText.Parser, new[]{ "Title", "Description", "CancelButtonText", "NextButtonText" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Text.V1.ExternalUserNotFoundScreenText), global::Zitadel.Text.V1.ExternalUserNotFoundScreenText.Parser, new[]{ "Title", "Description", "LinkButtonText", "AutoRegisterButtonText", "TosAndPrivacyLabel", "TosConfirm", "TosLinkText", "PrivacyLinkText", "PrivacyConfirm" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Text.V1.ExternalUserNotFoundScreenText), global::Zitadel.Text.V1.ExternalUserNotFoundScreenText.Parser, new[]{ "Title", "Description", "NoOptionAvailable", "LinkButtonText", "AutoRegisterButtonText", "TosAndPrivacyLabel", "TosConfirm", "TosLinkText", "PrivacyLinkText", "PrivacyConfirm" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Text.V1.SuccessLoginScreenText), global::Zitadel.Text.V1.SuccessLoginScreenText.Parser, new[]{ "Title", "AutoRedirectDescription", "RedirectedDescription", "NextButtonText" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Text.V1.LogoutDoneScreenText), global::Zitadel.Text.V1.LogoutDoneScreenText.Parser, new[]{ "Title", "Description", "LoginButtonText" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Text.V1.FooterText), global::Zitadel.Text.V1.FooterText.Parser, new[]{ "Tos", "PrivacyPolicy", "Help", "SupportEmail" }, null, null, null, null),
@@ -14305,6 +14306,7 @@ namespace Zitadel.Text.V1 {
     public ExternalUserNotFoundScreenText(ExternalUserNotFoundScreenText other) : this() {
       title_ = other.title_;
       description_ = other.description_;
+      noOptionAvailable_ = other.noOptionAvailable_;
       linkButtonText_ = other.linkButtonText_;
       autoRegisterButtonText_ = other.autoRegisterButtonText_;
       tosAndPrivacyLabel_ = other.tosAndPrivacyLabel_;
@@ -14342,6 +14344,22 @@ namespace Zitadel.Text.V1 {
       get { return description_; }
       set {
         description_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "no_option_available" field.</summary>
+    public const int NoOptionAvailableFieldNumber = 11;
+    private string noOptionAvailable_ = "";
+    /// <summary>
+    /// Message shown if the external user does not match an existing ZITADEL user and
+    /// it can neither be created nor linked to an existing one.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string NoOptionAvailable {
+      get { return noOptionAvailable_; }
+      set {
+        noOptionAvailable_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
@@ -14446,6 +14464,7 @@ namespace Zitadel.Text.V1 {
       }
       if (Title != other.Title) return false;
       if (Description != other.Description) return false;
+      if (NoOptionAvailable != other.NoOptionAvailable) return false;
       if (LinkButtonText != other.LinkButtonText) return false;
       if (AutoRegisterButtonText != other.AutoRegisterButtonText) return false;
       if (TosAndPrivacyLabel != other.TosAndPrivacyLabel) return false;
@@ -14462,6 +14481,7 @@ namespace Zitadel.Text.V1 {
       int hash = 1;
       if (Title.Length != 0) hash ^= Title.GetHashCode();
       if (Description.Length != 0) hash ^= Description.GetHashCode();
+      if (NoOptionAvailable.Length != 0) hash ^= NoOptionAvailable.GetHashCode();
       if (LinkButtonText.Length != 0) hash ^= LinkButtonText.GetHashCode();
       if (AutoRegisterButtonText.Length != 0) hash ^= AutoRegisterButtonText.GetHashCode();
       if (TosAndPrivacyLabel.Length != 0) hash ^= TosAndPrivacyLabel.GetHashCode();
@@ -14523,6 +14543,10 @@ namespace Zitadel.Text.V1 {
         output.WriteRawTag(82);
         output.WriteString(PrivacyConfirm);
       }
+      if (NoOptionAvailable.Length != 0) {
+        output.WriteRawTag(90);
+        output.WriteString(NoOptionAvailable);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -14569,6 +14593,10 @@ namespace Zitadel.Text.V1 {
         output.WriteRawTag(82);
         output.WriteString(PrivacyConfirm);
       }
+      if (NoOptionAvailable.Length != 0) {
+        output.WriteRawTag(90);
+        output.WriteString(NoOptionAvailable);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -14584,6 +14612,9 @@ namespace Zitadel.Text.V1 {
       }
       if (Description.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Description);
+      }
+      if (NoOptionAvailable.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(NoOptionAvailable);
       }
       if (LinkButtonText.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(LinkButtonText);
@@ -14623,6 +14654,9 @@ namespace Zitadel.Text.V1 {
       }
       if (other.Description.Length != 0) {
         Description = other.Description;
+      }
+      if (other.NoOptionAvailable.Length != 0) {
+        NoOptionAvailable = other.NoOptionAvailable;
       }
       if (other.LinkButtonText.Length != 0) {
         LinkButtonText = other.LinkButtonText;
@@ -14700,6 +14734,10 @@ namespace Zitadel.Text.V1 {
             PrivacyConfirm = input.ReadString();
             break;
           }
+          case 90: {
+            NoOptionAvailable = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -14753,6 +14791,10 @@ namespace Zitadel.Text.V1 {
           }
           case 82: {
             PrivacyConfirm = input.ReadString();
+            break;
+          }
+          case 90: {
+            NoOptionAvailable = input.ReadString();
             break;
           }
         }

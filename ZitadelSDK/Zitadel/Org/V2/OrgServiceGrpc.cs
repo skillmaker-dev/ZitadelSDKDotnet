@@ -264,7 +264,7 @@ namespace Zitadel.Org.V2 {
       /// <summary>
       /// List Organizations
       ///
-      /// Search for Organizations. By default, we will return all organization of the instance that you have permission to read.
+      /// Search for Organizations. By default, the first 100 organizations of the instance that you have permission to read are returned (the default and the maximum limit of 1000 can be configured).
       /// Make sure to include a limit and sorting for pagination.
       ///
       /// Required permission:
@@ -352,8 +352,12 @@ namespace Zitadel.Org.V2 {
       ///
       /// Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
       ///
+      /// Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+      /// or to mark an already added, pending domain as verified.
+      ///
       /// Required permission:
       ///  - `org.write`
+      ///  - `org.domain.verify` (only if `is_verified` is set)
       /// </summary>
       /// <param name="request">The request received from the client.</param>
       /// <param name="context">The context of the server-side call handler being invoked.</param>
@@ -634,7 +638,7 @@ namespace Zitadel.Org.V2 {
       /// <summary>
       /// List Organizations
       ///
-      /// Search for Organizations. By default, we will return all organization of the instance that you have permission to read.
+      /// Search for Organizations. By default, the first 100 organizations of the instance that you have permission to read are returned (the default and the maximum limit of 1000 can be configured).
       /// Make sure to include a limit and sorting for pagination.
       ///
       /// Required permission:
@@ -653,7 +657,7 @@ namespace Zitadel.Org.V2 {
       /// <summary>
       /// List Organizations
       ///
-      /// Search for Organizations. By default, we will return all organization of the instance that you have permission to read.
+      /// Search for Organizations. By default, the first 100 organizations of the instance that you have permission to read are returned (the default and the maximum limit of 1000 can be configured).
       /// Make sure to include a limit and sorting for pagination.
       ///
       /// Required permission:
@@ -670,7 +674,7 @@ namespace Zitadel.Org.V2 {
       /// <summary>
       /// List Organizations
       ///
-      /// Search for Organizations. By default, we will return all organization of the instance that you have permission to read.
+      /// Search for Organizations. By default, the first 100 organizations of the instance that you have permission to read are returned (the default and the maximum limit of 1000 can be configured).
       /// Make sure to include a limit and sorting for pagination.
       ///
       /// Required permission:
@@ -689,7 +693,7 @@ namespace Zitadel.Org.V2 {
       /// <summary>
       /// List Organizations
       ///
-      /// Search for Organizations. By default, we will return all organization of the instance that you have permission to read.
+      /// Search for Organizations. By default, the first 100 organizations of the instance that you have permission to read are returned (the default and the maximum limit of 1000 can be configured).
       /// Make sure to include a limit and sorting for pagination.
       ///
       /// Required permission:
@@ -980,8 +984,12 @@ namespace Zitadel.Org.V2 {
       ///
       /// Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
       ///
+      /// Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+      /// or to mark an already added, pending domain as verified.
+      ///
       /// Required permission:
       ///  - `org.write`
+      ///  - `org.domain.verify` (only if `is_verified` is set)
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
@@ -998,8 +1006,12 @@ namespace Zitadel.Org.V2 {
       ///
       /// Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
       ///
+      /// Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+      /// or to mark an already added, pending domain as verified.
+      ///
       /// Required permission:
       ///  - `org.write`
+      ///  - `org.domain.verify` (only if `is_verified` is set)
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="options">The options for the call.</param>
@@ -1014,8 +1026,12 @@ namespace Zitadel.Org.V2 {
       ///
       /// Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
       ///
+      /// Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+      /// or to mark an already added, pending domain as verified.
+      ///
       /// Required permission:
       ///  - `org.write`
+      ///  - `org.domain.verify` (only if `is_verified` is set)
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
@@ -1032,8 +1048,12 @@ namespace Zitadel.Org.V2 {
       ///
       /// Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
       ///
+      /// Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+      /// or to mark an already added, pending domain as verified.
+      ///
       /// Required permission:
       ///  - `org.write`
+      ///  - `org.domain.verify` (only if `is_verified` is set)
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="options">The options for the call.</param>

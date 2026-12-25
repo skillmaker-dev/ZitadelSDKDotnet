@@ -54,87 +54,97 @@ namespace Zitadel.Settings.V1 {
             "IlIOcmVwbHlUb0FkZHJlc3MSOgoFc3RhdGUYCCABKA4yJC56aXRhZGVsLnNl",
             "dHRpbmdzLnYxLlNNVFBDb25maWdTdGF0ZVIFc3RhdGUSMAoLZGVzY3JpcHRp",
             "b24YCSABKAlCDpJBC0oJIk1haWxqZXQiUgtkZXNjcmlwdGlvbhIOCgJpZBgK",
-            "IAEoCVICaWQiuwIKDUVtYWlsUHJvdmlkZXISMwoHZGV0YWlscxgBIAEoCzIZ",
+            "IAEoCVICaWQijwMKDUVtYWlsUHJvdmlkZXISMwoHZGV0YWlscxgBIAEoCzIZ",
             "LnppdGFkZWwudjEuT2JqZWN0RGV0YWlsc1IHZGV0YWlscxIOCgJpZBgCIAEo",
             "CVICaWQSPQoFc3RhdGUYAyABKA4yJy56aXRhZGVsLnNldHRpbmdzLnYxLkVt",
             "YWlsUHJvdmlkZXJTdGF0ZVIFc3RhdGUSIAoLZGVzY3JpcHRpb24YBiABKAlS",
             "C2Rlc2NyaXB0aW9uEjwKBHNtdHAYBCABKAsyJi56aXRhZGVsLnNldHRpbmdz",
             "LnYxLkVtYWlsUHJvdmlkZXJTTVRQSABSBHNtdHASPAoEaHR0cBgFIAEoCzIm",
             "LnppdGFkZWwuc2V0dGluZ3MudjEuRW1haWxQcm92aWRlckhUVFBIAFIEaHR0",
-            "cEIICgZjb25maWcimgQKEUVtYWlsUHJvdmlkZXJTTVRQEkUKDnNlbmRlcl9h",
-            "ZGRyZXNzGAEgASgJQh6SQRtKGSJub3JlcGx5QG0ueml0YWRlbC5jbG91ZCJS",
-            "DXNlbmRlckFkZHJlc3MSLwoLc2VuZGVyX25hbWUYAiABKAlCDpJBC0oJIlpJ",
-            "VEFERUwiUgpzZW5kZXJOYW1lEhAKA3RscxgDIAEoCFIDdGxzEjMKBGhvc3QY",
-            "BCABKAlCH5JBHEoaInNtdHAucG9zdG1hcmthcHAuY29tOjU4NyJSBGhvc3QS",
-            "PwoEdXNlchgFIAEoCUIrkkEoSiYiMTk3ZjAxMTctNTI5ZS00NDNkLWJmNmMt",
-            "MDI5MmRkOWEwMmI3IlIEdXNlchJIChByZXBseV90b19hZGRyZXNzGAYgASgJ",
-            "Qh6SQRtKGSJyZXBseXRvQG0ueml0YWRlbC5jbG91ZCJSDnJlcGx5VG9BZGRy",
-            "ZXNzEjUKBG5vbmUYCSABKAsyHy56aXRhZGVsLnNldHRpbmdzLnYxLlNNVFBO",
-            "b0F1dGhIAFIEbm9uZRI6CgVwbGFpbhgKIAEoCzIiLnppdGFkZWwuc2V0dGlu",
-            "Z3MudjEuU01UUFBsYWluQXV0aEgAUgVwbGFpbhJACgd4b2F1dGgyGAsgASgL",
-            "MiQueml0YWRlbC5zZXR0aW5ncy52MS5TTVRQWE9BdXRoMkF1dGhIAFIHeG9h",
-            "dXRoMkIGCgRBdXRoIgwKClNNVFBOb0F1dGgiDwoNU01UUFBsYWluQXV0aCLv",
-            "AgoPU01UUFhPQXV0aDJBdXRoEksKDnRva2VuX2VuZHBvaW50GAEgASgJQiSS",
-            "QSFKHyJodHRwOi8vYXV0aC5leGFtcGxlLmNvbS90b2tlbiJSDXRva2VuRW5k",
-            "cG9pbnQSOQoGc2NvcGVzGAIgAygJQiGSQR5KHFsiaHR0cHM6Ly9tYWlsLmV4",
-            "YW1wbGUuY29tIl1SBnNjb3BlcxJnChJjbGllbnRfY3JlZGVudGlhbHMYAyAB",
-            "KAsyNi56aXRhZGVsLnNldHRpbmdzLnYxLlNNVFBYT0F1dGgyQXV0aC5DbGll",
-            "bnRDcmVkZW50aWFsc0gAUhFjbGllbnRDcmVkZW50aWFscxpdChFDbGllbnRD",
-            "cmVkZW50aWFscxJICgljbGllbnRfaWQYASABKAlCK5JBKEomIjE5N2YwMTE3",
-            "LTUyOWUtNDQzZC1iZjZjLTAyOTJkZDlhMDJiNyJSCGNsaWVudElkQgwKCk9B",
-            "dXRoMlR5cGUiYQoRRW1haWxQcm92aWRlckhUVFASGgoIZW5kcG9pbnQYASAB",
-            "KAlSCGVuZHBvaW50EjAKC3NpZ25pbmdfa2V5GAIgASgJQg+SQQxKCiI5OEtt",
-            "c1U2NyJSCnNpZ25pbmdLZXkitQIKC1NNU1Byb3ZpZGVyEjMKB2RldGFpbHMY",
-            "ASABKAsyGS56aXRhZGVsLnYxLk9iamVjdERldGFpbHNSB2RldGFpbHMSDgoC",
-            "aWQYAiABKAlSAmlkEkEKBXN0YXRlGAMgASgOMisueml0YWRlbC5zZXR0aW5n",
-            "cy52MS5TTVNQcm92aWRlckNvbmZpZ1N0YXRlUgVzdGF0ZRIgCgtkZXNjcmlw",
-            "dGlvbhgGIAEoCVILZGVzY3JpcHRpb24SOwoGdHdpbGlvGAQgASgLMiEueml0",
-            "YWRlbC5zZXR0aW5ncy52MS5Ud2lsaW9Db25maWdIAFIGdHdpbGlvEjUKBGh0",
-            "dHAYBSABKAsyHy56aXRhZGVsLnNldHRpbmdzLnYxLkhUVFBDb25maWdIAFIE",
-            "aHR0cEIICgZjb25maWcicwoMVHdpbGlvQ29uZmlnEhAKA3NpZBgBIAEoCVID",
-            "c2lkEiMKDXNlbmRlcl9udW1iZXIYAiABKAlSDHNlbmRlck51bWJlchIsChJ2",
-            "ZXJpZnlfc2VydmljZV9zaWQYAyABKAlSEHZlcmlmeVNlcnZpY2VTaWQiWgoK",
-            "SFRUUENvbmZpZxIaCghlbmRwb2ludBgBIAEoCVIIZW5kcG9pbnQSMAoLc2ln",
-            "bmluZ19rZXkYAiABKAlCD5JBDEoKIjk4S21zVTY3IlIKc2lnbmluZ0tleSJq",
-            "ChlEZWJ1Z05vdGlmaWNhdGlvblByb3ZpZGVyEjMKB2RldGFpbHMYASABKAsy",
-            "GS56aXRhZGVsLnYxLk9iamVjdERldGFpbHNSB2RldGFpbHMSGAoHY29tcGFj",
-            "dBgCIAEoCFIHY29tcGFjdCKMAwoMT0lEQ1NldHRpbmdzEjMKB2RldGFpbHMY",
-            "ASABKAsyGS56aXRhZGVsLnYxLk9iamVjdERldGFpbHNSB2RldGFpbHMSTQoV",
-            "YWNjZXNzX3Rva2VuX2xpZmV0aW1lGAIgASgLMhkuZ29vZ2xlLnByb3RvYnVm",
-            "LkR1cmF0aW9uUhNhY2Nlc3NUb2tlbkxpZmV0aW1lEkUKEWlkX3Rva2VuX2xp",
-            "ZmV0aW1lGAMgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uUg9pZFRv",
-            "a2VuTGlmZXRpbWUSXAodcmVmcmVzaF90b2tlbl9pZGxlX2V4cGlyYXRpb24Y",
-            "BCABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb25SGnJlZnJlc2hUb2tl",
-            "bklkbGVFeHBpcmF0aW9uElMKGHJlZnJlc2hfdG9rZW5fZXhwaXJhdGlvbhgF",
-            "IAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvblIWcmVmcmVzaFRva2Vu",
-            "RXhwaXJhdGlvbiLZAQoOU2VjdXJpdHlQb2xpY3kSMwoHZGV0YWlscxgBIAEo",
-            "CzIZLnppdGFkZWwudjEuT2JqZWN0RGV0YWlsc1IHZGV0YWlscxI2ChdlbmFi",
-            "bGVfaWZyYW1lX2VtYmVkZGluZxgCIAEoCFIVZW5hYmxlSWZyYW1lRW1iZWRk",
-            "aW5nEicKD2FsbG93ZWRfb3JpZ2lucxgDIAMoCVIOYWxsb3dlZE9yaWdpbnMS",
-            "MQoUZW5hYmxlX2ltcGVyc29uYXRpb24YBCABKAhSE2VuYWJsZUltcGVyc29u",
-            "YXRpb24qZgoPU01UUENvbmZpZ1N0YXRlEiEKHVNNVFBfQ09ORklHX1NUQVRF",
-            "X1VOU1BFQ0lGSUVEEAASFgoSU01UUF9DT05GSUdfQUNUSVZFEAESGAoUU01U",
-            "UF9DT05GSUdfSU5BQ1RJVkUQAiqxAwoTU2VjcmV0R2VuZXJhdG9yVHlwZRIl",
-            "CiFTRUNSRVRfR0VORVJBVE9SX1RZUEVfVU5TUEVDSUZJRUQQABIjCh9TRUNS",
-            "RVRfR0VORVJBVE9SX1RZUEVfSU5JVF9DT0RFEAESKwonU0VDUkVUX0dFTkVS",
-            "QVRPUl9UWVBFX1ZFUklGWV9FTUFJTF9DT0RFEAISKwonU0VDUkVUX0dFTkVS",
-            "QVRPUl9UWVBFX1ZFUklGWV9QSE9ORV9DT0RFEAMSLQopU0VDUkVUX0dFTkVS",
-            "QVRPUl9UWVBFX1BBU1NXT1JEX1JFU0VUX0NPREUQBBIwCixTRUNSRVRfR0VO",
-            "RVJBVE9SX1RZUEVfUEFTU1dPUkRMRVNTX0lOSVRfQ09ERRAFEiQKIFNFQ1JF",
-            "VF9HRU5FUkFUT1JfVFlQRV9BUFBfU0VDUkVUEAYSIQodU0VDUkVUX0dFTkVS",
-            "QVRPUl9UWVBFX09UUF9TTVMQBxIjCh9TRUNSRVRfR0VORVJBVE9SX1RZUEVf",
-            "T1RQX0VNQUlMEAgSJQohU0VDUkVUX0dFTkVSQVRPUl9UWVBFX0lOVklURV9D",
-            "T0RFEAkqcgoSRW1haWxQcm92aWRlclN0YXRlEiQKIEVNQUlMX1BST1ZJREVS",
-            "X1NUQVRFX1VOU1BFQ0lGSUVEEAASGQoVRU1BSUxfUFJPVklERVJfQUNUSVZF",
-            "EAESGwoXRU1BSUxfUFJPVklERVJfSU5BQ1RJVkUQAiqFAQoWU01TUHJvdmlk",
-            "ZXJDb25maWdTdGF0ZRIpCiVTTVNfUFJPVklERVJfQ09ORklHX1NUQVRFX1VO",
-            "U1BFQ0lGSUVEEAASHgoaU01TX1BST1ZJREVSX0NPTkZJR19BQ1RJVkUQARIg",
-            "ChxTTVNfUFJPVklERVJfQ09ORklHX0lOQUNUSVZFEAJCxAEKF2NvbS56aXRh",
-            "ZGVsLnNldHRpbmdzLnYxQg1TZXR0aW5nc1Byb3RvUAFaLGdpdGh1Yi5jb20v",
-            "eml0YWRlbC96aXRhZGVsL3BrZy9ncnBjL3NldHRpbmdzogIDWlNYqgITWml0",
-            "YWRlbC5TZXR0aW5ncy5WMcoCE1ppdGFkZWxcU2V0dGluZ3NcVjHiAh9aaXRh",
-            "ZGVsXFNldHRpbmdzXFYxXEdQQk1ldGFkYXRh6gIVWml0YWRlbDo6U2V0dGlu",
-            "Z3M6OlYxYgZwcm90bzM="));
+            "cBJSCgxyZXN0cmljdGlvbnMYByABKAsyLi56aXRhZGVsLnNldHRpbmdzLnYx",
+            "LkVtYWlsUHJvdmlkZXJSZXN0cmljdGlvbnNSDHJlc3RyaWN0aW9uc0IICgZj",
+            "b25maWci+QEKGUVtYWlsUHJvdmlkZXJSZXN0cmljdGlvbnMSNAoWY3VzdG9t",
+            "X2h0bWxfcmVzdHJpY3RlZBgBIAEoCFIUY3VzdG9tSHRtbFJlc3RyaWN0ZWQS",
+            "UwoNc2VuZGluZ19saW1pdBgCIAEoCzIuLnppdGFkZWwuc2V0dGluZ3MudjEu",
+            "RW1haWxQcm92aWRlclNlbmRpbmdMaW1pdFIMc2VuZGluZ0xpbWl0ElEKJXJl",
+            "c2VydmVkX3JlY2lwaWVudF9kb21haW5zX3N1cHByZXNzZWQYAyABKAhSInJl",
+            "c2VydmVkUmVjaXBpZW50RG9tYWluc1N1cHByZXNzZWQifQoZRW1haWxQcm92",
+            "aWRlclNlbmRpbmdMaW1pdBIeCgVjb3VudBgBIAEoDUIIkkEFSgMxMDBSBWNv",
+            "dW50EkAKBndpbmRvdxgCIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlv",
+            "bkINkkEKSggiODY0MDBzIlIGd2luZG93IpoEChFFbWFpbFByb3ZpZGVyU01U",
+            "UBJFCg5zZW5kZXJfYWRkcmVzcxgBIAEoCUIekkEbShkibm9yZXBseUBtLnpp",
+            "dGFkZWwuY2xvdWQiUg1zZW5kZXJBZGRyZXNzEi8KC3NlbmRlcl9uYW1lGAIg",
+            "ASgJQg6SQQtKCSJaSVRBREVMIlIKc2VuZGVyTmFtZRIQCgN0bHMYAyABKAhS",
+            "A3RscxIzCgRob3N0GAQgASgJQh+SQRxKGiJzbXRwLnBvc3RtYXJrYXBwLmNv",
+            "bTo1ODciUgRob3N0Ej8KBHVzZXIYBSABKAlCK5JBKEomIjE5N2YwMTE3LTUy",
+            "OWUtNDQzZC1iZjZjLTAyOTJkZDlhMDJiNyJSBHVzZXISSAoQcmVwbHlfdG9f",
+            "YWRkcmVzcxgGIAEoCUIekkEbShkicmVwbHl0b0BtLnppdGFkZWwuY2xvdWQi",
+            "Ug5yZXBseVRvQWRkcmVzcxI1CgRub25lGAkgASgLMh8ueml0YWRlbC5zZXR0",
+            "aW5ncy52MS5TTVRQTm9BdXRoSABSBG5vbmUSOgoFcGxhaW4YCiABKAsyIi56",
+            "aXRhZGVsLnNldHRpbmdzLnYxLlNNVFBQbGFpbkF1dGhIAFIFcGxhaW4SQAoH",
+            "eG9hdXRoMhgLIAEoCzIkLnppdGFkZWwuc2V0dGluZ3MudjEuU01UUFhPQXV0",
+            "aDJBdXRoSABSB3hvYXV0aDJCBgoEQXV0aCIMCgpTTVRQTm9BdXRoIg8KDVNN",
+            "VFBQbGFpbkF1dGgi7wIKD1NNVFBYT0F1dGgyQXV0aBJLCg50b2tlbl9lbmRw",
+            "b2ludBgBIAEoCUIkkkEhSh8iaHR0cDovL2F1dGguZXhhbXBsZS5jb20vdG9r",
+            "ZW4iUg10b2tlbkVuZHBvaW50EjkKBnNjb3BlcxgCIAMoCUIhkkEeShxbImh0",
+            "dHBzOi8vbWFpbC5leGFtcGxlLmNvbSJdUgZzY29wZXMSZwoSY2xpZW50X2Ny",
+            "ZWRlbnRpYWxzGAMgASgLMjYueml0YWRlbC5zZXR0aW5ncy52MS5TTVRQWE9B",
+            "dXRoMkF1dGguQ2xpZW50Q3JlZGVudGlhbHNIAFIRY2xpZW50Q3JlZGVudGlh",
+            "bHMaXQoRQ2xpZW50Q3JlZGVudGlhbHMSSAoJY2xpZW50X2lkGAEgASgJQiuS",
+            "QShKJiIxOTdmMDExNy01MjllLTQ0M2QtYmY2Yy0wMjkyZGQ5YTAyYjciUghj",
+            "bGllbnRJZEIMCgpPQXV0aDJUeXBlImEKEUVtYWlsUHJvdmlkZXJIVFRQEhoK",
+            "CGVuZHBvaW50GAEgASgJUghlbmRwb2ludBIwCgtzaWduaW5nX2tleRgCIAEo",
+            "CUIPkkEMSgoiOThLbXNVNjciUgpzaWduaW5nS2V5IrUCCgtTTVNQcm92aWRl",
+            "chIzCgdkZXRhaWxzGAEgASgLMhkueml0YWRlbC52MS5PYmplY3REZXRhaWxz",
+            "UgdkZXRhaWxzEg4KAmlkGAIgASgJUgJpZBJBCgVzdGF0ZRgDIAEoDjIrLnpp",
+            "dGFkZWwuc2V0dGluZ3MudjEuU01TUHJvdmlkZXJDb25maWdTdGF0ZVIFc3Rh",
+            "dGUSIAoLZGVzY3JpcHRpb24YBiABKAlSC2Rlc2NyaXB0aW9uEjsKBnR3aWxp",
+            "bxgEIAEoCzIhLnppdGFkZWwuc2V0dGluZ3MudjEuVHdpbGlvQ29uZmlnSABS",
+            "BnR3aWxpbxI1CgRodHRwGAUgASgLMh8ueml0YWRlbC5zZXR0aW5ncy52MS5I",
+            "VFRQQ29uZmlnSABSBGh0dHBCCAoGY29uZmlnInMKDFR3aWxpb0NvbmZpZxIQ",
+            "CgNzaWQYASABKAlSA3NpZBIjCg1zZW5kZXJfbnVtYmVyGAIgASgJUgxzZW5k",
+            "ZXJOdW1iZXISLAoSdmVyaWZ5X3NlcnZpY2Vfc2lkGAMgASgJUhB2ZXJpZnlT",
+            "ZXJ2aWNlU2lkIloKCkhUVFBDb25maWcSGgoIZW5kcG9pbnQYASABKAlSCGVu",
+            "ZHBvaW50EjAKC3NpZ25pbmdfa2V5GAIgASgJQg+SQQxKCiI5OEttc1U2NyJS",
+            "CnNpZ25pbmdLZXkiagoZRGVidWdOb3RpZmljYXRpb25Qcm92aWRlchIzCgdk",
+            "ZXRhaWxzGAEgASgLMhkueml0YWRlbC52MS5PYmplY3REZXRhaWxzUgdkZXRh",
+            "aWxzEhgKB2NvbXBhY3QYAiABKAhSB2NvbXBhY3QijAMKDE9JRENTZXR0aW5n",
+            "cxIzCgdkZXRhaWxzGAEgASgLMhkueml0YWRlbC52MS5PYmplY3REZXRhaWxz",
+            "UgdkZXRhaWxzEk0KFWFjY2Vzc190b2tlbl9saWZldGltZRgCIAEoCzIZLmdv",
+            "b2dsZS5wcm90b2J1Zi5EdXJhdGlvblITYWNjZXNzVG9rZW5MaWZldGltZRJF",
+            "ChFpZF90b2tlbl9saWZldGltZRgDIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5E",
+            "dXJhdGlvblIPaWRUb2tlbkxpZmV0aW1lElwKHXJlZnJlc2hfdG9rZW5faWRs",
+            "ZV9leHBpcmF0aW9uGAQgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9u",
+            "UhpyZWZyZXNoVG9rZW5JZGxlRXhwaXJhdGlvbhJTChhyZWZyZXNoX3Rva2Vu",
+            "X2V4cGlyYXRpb24YBSABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb25S",
+            "FnJlZnJlc2hUb2tlbkV4cGlyYXRpb24i2QEKDlNlY3VyaXR5UG9saWN5EjMK",
+            "B2RldGFpbHMYASABKAsyGS56aXRhZGVsLnYxLk9iamVjdERldGFpbHNSB2Rl",
+            "dGFpbHMSNgoXZW5hYmxlX2lmcmFtZV9lbWJlZGRpbmcYAiABKAhSFWVuYWJs",
+            "ZUlmcmFtZUVtYmVkZGluZxInCg9hbGxvd2VkX29yaWdpbnMYAyADKAlSDmFs",
+            "bG93ZWRPcmlnaW5zEjEKFGVuYWJsZV9pbXBlcnNvbmF0aW9uGAQgASgIUhNl",
+            "bmFibGVJbXBlcnNvbmF0aW9uKmYKD1NNVFBDb25maWdTdGF0ZRIhCh1TTVRQ",
+            "X0NPTkZJR19TVEFURV9VTlNQRUNJRklFRBAAEhYKElNNVFBfQ09ORklHX0FD",
+            "VElWRRABEhgKFFNNVFBfQ09ORklHX0lOQUNUSVZFEAIqsQMKE1NlY3JldEdl",
+            "bmVyYXRvclR5cGUSJQohU0VDUkVUX0dFTkVSQVRPUl9UWVBFX1VOU1BFQ0lG",
+            "SUVEEAASIwofU0VDUkVUX0dFTkVSQVRPUl9UWVBFX0lOSVRfQ09ERRABEisK",
+            "J1NFQ1JFVF9HRU5FUkFUT1JfVFlQRV9WRVJJRllfRU1BSUxfQ09ERRACEisK",
+            "J1NFQ1JFVF9HRU5FUkFUT1JfVFlQRV9WRVJJRllfUEhPTkVfQ09ERRADEi0K",
+            "KVNFQ1JFVF9HRU5FUkFUT1JfVFlQRV9QQVNTV09SRF9SRVNFVF9DT0RFEAQS",
+            "MAosU0VDUkVUX0dFTkVSQVRPUl9UWVBFX1BBU1NXT1JETEVTU19JTklUX0NP",
+            "REUQBRIkCiBTRUNSRVRfR0VORVJBVE9SX1RZUEVfQVBQX1NFQ1JFVBAGEiEK",
+            "HVNFQ1JFVF9HRU5FUkFUT1JfVFlQRV9PVFBfU01TEAcSIwofU0VDUkVUX0dF",
+            "TkVSQVRPUl9UWVBFX09UUF9FTUFJTBAIEiUKIVNFQ1JFVF9HRU5FUkFUT1Jf",
+            "VFlQRV9JTlZJVEVfQ09ERRAJKnIKEkVtYWlsUHJvdmlkZXJTdGF0ZRIkCiBF",
+            "TUFJTF9QUk9WSURFUl9TVEFURV9VTlNQRUNJRklFRBAAEhkKFUVNQUlMX1BS",
+            "T1ZJREVSX0FDVElWRRABEhsKF0VNQUlMX1BST1ZJREVSX0lOQUNUSVZFEAIq",
+            "hQEKFlNNU1Byb3ZpZGVyQ29uZmlnU3RhdGUSKQolU01TX1BST1ZJREVSX0NP",
+            "TkZJR19TVEFURV9VTlNQRUNJRklFRBAAEh4KGlNNU19QUk9WSURFUl9DT05G",
+            "SUdfQUNUSVZFEAESIAocU01TX1BST1ZJREVSX0NPTkZJR19JTkFDVElWRRAC",
+            "QsQBChdjb20ueml0YWRlbC5zZXR0aW5ncy52MUINU2V0dGluZ3NQcm90b1AB",
+            "WixnaXRodWIuY29tL3ppdGFkZWwveml0YWRlbC9wa2cvZ3JwYy9zZXR0aW5n",
+            "c6ICA1pTWKoCE1ppdGFkZWwuU2V0dGluZ3MuVjHKAhNaaXRhZGVsXFNldHRp",
+            "bmdzXFYx4gIfWml0YWRlbFxTZXR0aW5nc1xWMVxHUEJNZXRhZGF0YeoCFVpp",
+            "dGFkZWw6OlNldHRpbmdzOjpWMWIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Zitadel.V1.ObjectReflection.Descriptor, global::Validate.ValidateReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.DurationReflection.Descriptor, global::Grpc.Gateway.ProtocGenOpenapiv2.Options.AnnotationsReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Zitadel.Settings.V1.SMTPConfigState), typeof(global::Zitadel.Settings.V1.SecretGeneratorType), typeof(global::Zitadel.Settings.V1.EmailProviderState), typeof(global::Zitadel.Settings.V1.SMSProviderConfigState), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -142,7 +152,9 @@ namespace Zitadel.Settings.V1 {
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Settings.V1.SecretGeneratorQuery), global::Zitadel.Settings.V1.SecretGeneratorQuery.Parser, new[]{ "TypeQuery" }, new[]{ "Query" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Settings.V1.SecretGeneratorTypeQuery), global::Zitadel.Settings.V1.SecretGeneratorTypeQuery.Parser, new[]{ "GeneratorType" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Settings.V1.SMTPConfig), global::Zitadel.Settings.V1.SMTPConfig.Parser, new[]{ "Details", "SenderAddress", "SenderName", "Tls", "Host", "User", "ReplyToAddress", "State", "Description", "Id" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Settings.V1.EmailProvider), global::Zitadel.Settings.V1.EmailProvider.Parser, new[]{ "Details", "Id", "State", "Description", "Smtp", "Http" }, new[]{ "Config" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Settings.V1.EmailProvider), global::Zitadel.Settings.V1.EmailProvider.Parser, new[]{ "Details", "Id", "State", "Description", "Smtp", "Http", "Restrictions" }, new[]{ "Config" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Settings.V1.EmailProviderRestrictions), global::Zitadel.Settings.V1.EmailProviderRestrictions.Parser, new[]{ "CustomHtmlRestricted", "SendingLimit", "ReservedRecipientDomainsSuppressed" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Settings.V1.EmailProviderSendingLimit), global::Zitadel.Settings.V1.EmailProviderSendingLimit.Parser, new[]{ "Count", "Window" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Settings.V1.EmailProviderSMTP), global::Zitadel.Settings.V1.EmailProviderSMTP.Parser, new[]{ "SenderAddress", "SenderName", "Tls", "Host", "User", "ReplyToAddress", "None", "Plain", "Xoauth2" }, new[]{ "Auth" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Settings.V1.SMTPNoAuth), global::Zitadel.Settings.V1.SMTPNoAuth.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Zitadel.Settings.V1.SMTPPlainAuth), global::Zitadel.Settings.V1.SMTPPlainAuth.Parser, null, null, null, null, null),
@@ -1687,6 +1699,7 @@ namespace Zitadel.Settings.V1 {
       id_ = other.id_;
       state_ = other.state_;
       description_ = other.description_;
+      restrictions_ = other.restrictions_ != null ? other.restrictions_.Clone() : null;
       switch (other.ConfigCase) {
         case ConfigOneofCase.Smtp:
           Smtp = other.Smtp.Clone();
@@ -1777,6 +1790,22 @@ namespace Zitadel.Settings.V1 {
       }
     }
 
+    /// <summary>Field number for the "restrictions" field.</summary>
+    public const int RestrictionsFieldNumber = 7;
+    private global::Zitadel.Settings.V1.EmailProviderRestrictions restrictions_;
+    /// <summary>
+    /// restrictions are defined by the operator of the ZITADEL installation for the provider.
+    /// They are read-only and cannot be changed through the API. The field is not set if the provider is not restricted.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Zitadel.Settings.V1.EmailProviderRestrictions Restrictions {
+      get { return restrictions_; }
+      set {
+        restrictions_ = value;
+      }
+    }
+
     private object config_;
     /// <summary>Enum of possible cases for the "config" oneof.</summary>
     public enum ConfigOneofCase {
@@ -1819,6 +1848,7 @@ namespace Zitadel.Settings.V1 {
       if (Description != other.Description) return false;
       if (!object.Equals(Smtp, other.Smtp)) return false;
       if (!object.Equals(Http, other.Http)) return false;
+      if (!object.Equals(Restrictions, other.Restrictions)) return false;
       if (ConfigCase != other.ConfigCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -1833,6 +1863,7 @@ namespace Zitadel.Settings.V1 {
       if (Description.Length != 0) hash ^= Description.GetHashCode();
       if (configCase_ == ConfigOneofCase.Smtp) hash ^= Smtp.GetHashCode();
       if (configCase_ == ConfigOneofCase.Http) hash ^= Http.GetHashCode();
+      if (restrictions_ != null) hash ^= Restrictions.GetHashCode();
       hash ^= (int) configCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -1876,6 +1907,10 @@ namespace Zitadel.Settings.V1 {
         output.WriteRawTag(50);
         output.WriteString(Description);
       }
+      if (restrictions_ != null) {
+        output.WriteRawTag(58);
+        output.WriteMessage(Restrictions);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1910,6 +1945,10 @@ namespace Zitadel.Settings.V1 {
         output.WriteRawTag(50);
         output.WriteString(Description);
       }
+      if (restrictions_ != null) {
+        output.WriteRawTag(58);
+        output.WriteMessage(Restrictions);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1938,6 +1977,9 @@ namespace Zitadel.Settings.V1 {
       if (configCase_ == ConfigOneofCase.Http) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Http);
       }
+      if (restrictions_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Restrictions);
+      }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -1964,6 +2006,12 @@ namespace Zitadel.Settings.V1 {
       }
       if (other.Description.Length != 0) {
         Description = other.Description;
+      }
+      if (other.restrictions_ != null) {
+        if (restrictions_ == null) {
+          Restrictions = new global::Zitadel.Settings.V1.EmailProviderRestrictions();
+        }
+        Restrictions.MergeFrom(other.Restrictions);
       }
       switch (other.ConfigCase) {
         case ConfigOneofCase.Smtp:
@@ -2036,6 +2084,13 @@ namespace Zitadel.Settings.V1 {
             Description = input.ReadString();
             break;
           }
+          case 58: {
+            if (restrictions_ == null) {
+              Restrictions = new global::Zitadel.Settings.V1.EmailProviderRestrictions();
+            }
+            input.ReadMessage(Restrictions);
+            break;
+          }
         }
       }
     #endif
@@ -2092,6 +2147,561 @@ namespace Zitadel.Settings.V1 {
             Description = input.ReadString();
             break;
           }
+          case 58: {
+            if (restrictions_ == null) {
+              Restrictions = new global::Zitadel.Settings.V1.EmailProviderRestrictions();
+            }
+            input.ReadMessage(Restrictions);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// EmailProviderRestrictions state how the operator of the ZITADEL installation restricts the emails sent through a provider,
+  /// e.g. a default provider shared by multiple instances.
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class EmailProviderRestrictions : pb::IMessage<EmailProviderRestrictions>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<EmailProviderRestrictions> _parser = new pb::MessageParser<EmailProviderRestrictions>(() => new EmailProviderRestrictions());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<EmailProviderRestrictions> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[5]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public EmailProviderRestrictions() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public EmailProviderRestrictions(EmailProviderRestrictions other) : this() {
+      customHtmlRestricted_ = other.customHtmlRestricted_;
+      sendingLimit_ = other.sendingLimit_ != null ? other.sendingLimit_.Clone() : null;
+      reservedRecipientDomainsSuppressed_ = other.reservedRecipientDomainsSuppressed_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public EmailProviderRestrictions Clone() {
+      return new EmailProviderRestrictions(this);
+    }
+
+    /// <summary>Field number for the "custom_html_restricted" field.</summary>
+    public const int CustomHtmlRestrictedFieldNumber = 1;
+    private bool customHtmlRestricted_;
+    /// <summary>
+    /// custom_html_restricted states that HTML in custom message texts is reduced to simple formatting.
+    /// Links, images and styles are removed.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool CustomHtmlRestricted {
+      get { return customHtmlRestricted_; }
+      set {
+        customHtmlRestricted_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "sending_limit" field.</summary>
+    public const int SendingLimitFieldNumber = 2;
+    private global::Zitadel.Settings.V1.EmailProviderSendingLimit sendingLimit_;
+    /// <summary>
+    /// sending_limit is the amount of notification emails the instance can send through the provider within a rolling time window.
+    /// Notifications exceeding it are not sent. Test emails of the provider are not limited.
+    /// The field is not set if the amount is not limited.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Zitadel.Settings.V1.EmailProviderSendingLimit SendingLimit {
+      get { return sendingLimit_; }
+      set {
+        sendingLimit_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "reserved_recipient_domains_suppressed" field.</summary>
+    public const int ReservedRecipientDomainsSuppressedFieldNumber = 3;
+    private bool reservedRecipientDomainsSuppressed_;
+    /// <summary>
+    /// reserved_recipient_domains_suppressed states that emails to recipients of reserved domains,
+    /// like example.com or .test, are accepted but not sent.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool ReservedRecipientDomainsSuppressed {
+      get { return reservedRecipientDomainsSuppressed_; }
+      set {
+        reservedRecipientDomainsSuppressed_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as EmailProviderRestrictions);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(EmailProviderRestrictions other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (CustomHtmlRestricted != other.CustomHtmlRestricted) return false;
+      if (!object.Equals(SendingLimit, other.SendingLimit)) return false;
+      if (ReservedRecipientDomainsSuppressed != other.ReservedRecipientDomainsSuppressed) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (CustomHtmlRestricted != false) hash ^= CustomHtmlRestricted.GetHashCode();
+      if (sendingLimit_ != null) hash ^= SendingLimit.GetHashCode();
+      if (ReservedRecipientDomainsSuppressed != false) hash ^= ReservedRecipientDomainsSuppressed.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (CustomHtmlRestricted != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(CustomHtmlRestricted);
+      }
+      if (sendingLimit_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(SendingLimit);
+      }
+      if (ReservedRecipientDomainsSuppressed != false) {
+        output.WriteRawTag(24);
+        output.WriteBool(ReservedRecipientDomainsSuppressed);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (CustomHtmlRestricted != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(CustomHtmlRestricted);
+      }
+      if (sendingLimit_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(SendingLimit);
+      }
+      if (ReservedRecipientDomainsSuppressed != false) {
+        output.WriteRawTag(24);
+        output.WriteBool(ReservedRecipientDomainsSuppressed);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (CustomHtmlRestricted != false) {
+        size += 1 + 1;
+      }
+      if (sendingLimit_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(SendingLimit);
+      }
+      if (ReservedRecipientDomainsSuppressed != false) {
+        size += 1 + 1;
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(EmailProviderRestrictions other) {
+      if (other == null) {
+        return;
+      }
+      if (other.CustomHtmlRestricted != false) {
+        CustomHtmlRestricted = other.CustomHtmlRestricted;
+      }
+      if (other.sendingLimit_ != null) {
+        if (sendingLimit_ == null) {
+          SendingLimit = new global::Zitadel.Settings.V1.EmailProviderSendingLimit();
+        }
+        SendingLimit.MergeFrom(other.SendingLimit);
+      }
+      if (other.ReservedRecipientDomainsSuppressed != false) {
+        ReservedRecipientDomainsSuppressed = other.ReservedRecipientDomainsSuppressed;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            CustomHtmlRestricted = input.ReadBool();
+            break;
+          }
+          case 18: {
+            if (sendingLimit_ == null) {
+              SendingLimit = new global::Zitadel.Settings.V1.EmailProviderSendingLimit();
+            }
+            input.ReadMessage(SendingLimit);
+            break;
+          }
+          case 24: {
+            ReservedRecipientDomainsSuppressed = input.ReadBool();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            CustomHtmlRestricted = input.ReadBool();
+            break;
+          }
+          case 18: {
+            if (sendingLimit_ == null) {
+              SendingLimit = new global::Zitadel.Settings.V1.EmailProviderSendingLimit();
+            }
+            input.ReadMessage(SendingLimit);
+            break;
+          }
+          case 24: {
+            ReservedRecipientDomainsSuppressed = input.ReadBool();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class EmailProviderSendingLimit : pb::IMessage<EmailProviderSendingLimit>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<EmailProviderSendingLimit> _parser = new pb::MessageParser<EmailProviderSendingLimit>(() => new EmailProviderSendingLimit());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<EmailProviderSendingLimit> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[6]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public EmailProviderSendingLimit() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public EmailProviderSendingLimit(EmailProviderSendingLimit other) : this() {
+      count_ = other.count_;
+      window_ = other.window_ != null ? other.window_.Clone() : null;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public EmailProviderSendingLimit Clone() {
+      return new EmailProviderSendingLimit(this);
+    }
+
+    /// <summary>Field number for the "count" field.</summary>
+    public const int CountFieldNumber = 1;
+    private uint count_;
+    /// <summary>
+    /// count is the maximum amount of emails sent within the window.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint Count {
+      get { return count_; }
+      set {
+        count_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "window" field.</summary>
+    public const int WindowFieldNumber = 2;
+    private global::Google.Protobuf.WellKnownTypes.Duration window_;
+    /// <summary>
+    /// window is the rolling time window the emails are counted in.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Google.Protobuf.WellKnownTypes.Duration Window {
+      get { return window_; }
+      set {
+        window_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as EmailProviderSendingLimit);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(EmailProviderSendingLimit other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Count != other.Count) return false;
+      if (!object.Equals(Window, other.Window)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Count != 0) hash ^= Count.GetHashCode();
+      if (window_ != null) hash ^= Window.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Count != 0) {
+        output.WriteRawTag(8);
+        output.WriteUInt32(Count);
+      }
+      if (window_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(Window);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Count != 0) {
+        output.WriteRawTag(8);
+        output.WriteUInt32(Count);
+      }
+      if (window_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(Window);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Count != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Count);
+      }
+      if (window_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Window);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(EmailProviderSendingLimit other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Count != 0) {
+        Count = other.Count;
+      }
+      if (other.window_ != null) {
+        if (window_ == null) {
+          Window = new global::Google.Protobuf.WellKnownTypes.Duration();
+        }
+        Window.MergeFrom(other.Window);
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Count = input.ReadUInt32();
+            break;
+          }
+          case 18: {
+            if (window_ == null) {
+              Window = new global::Google.Protobuf.WellKnownTypes.Duration();
+            }
+            input.ReadMessage(Window);
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            Count = input.ReadUInt32();
+            break;
+          }
+          case 18: {
+            if (window_ == null) {
+              Window = new global::Google.Protobuf.WellKnownTypes.Duration();
+            }
+            input.ReadMessage(Window);
+            break;
+          }
         }
       }
     }
@@ -2114,7 +2724,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[5]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[7]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2686,7 +3296,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[6]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[8]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2851,7 +3461,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[7]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[9]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3016,7 +3626,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[8]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[10]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3538,7 +4148,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[9]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[11]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3773,7 +4383,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[10]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4224,7 +4834,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[11]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[13]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4496,7 +5106,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[12]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[14]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4731,7 +5341,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[13]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[15]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4975,7 +5585,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[14]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[16]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5366,7 +5976,7 @@ namespace Zitadel.Settings.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[15]; }
+      get { return global::Zitadel.Settings.V1.SettingsReflection.Descriptor.MessageTypes[17]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
