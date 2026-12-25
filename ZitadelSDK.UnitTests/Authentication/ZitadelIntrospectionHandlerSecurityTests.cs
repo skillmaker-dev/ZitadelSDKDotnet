@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Encodings.Web;
 using ZitadelSDK.Authentication;
+using ZitadelSDK.UnitTests.TestHelpers;
 
 namespace ZitadelSDK.UnitTests.Authentication;
 
@@ -186,6 +187,56 @@ public class ZitadelIntrospectionHandlerSecurityTests
     }
 
     [Fact]
+    public async Task AuthenticateAsync_DoesNotServeCachedTicketAfterTokenExpires()
+    {
+        var clock = new ManualTimeProvider();
+        var responses = new QueueHttpMessageHandler();
+        responses.EnqueueResponse(CreateActiveResponse(clock.GetUtcNow().AddMinutes(2)));
+        responses.EnqueueResponse(CreateInactiveResponse());
+
+        using var memoryCache = new MemoryCache(new MemoryCacheOptions());
+        var options = CreateCachingOptions(clock);
+
+        Assert.True((await AuthenticateAsync(options, responses, memoryCache)).Succeeded);
+
+        clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.True((await AuthenticateAsync(options, responses, memoryCache)).Succeeded);
+        Assert.Equal(1, responses.CallCount);
+
+        clock.Advance(TimeSpan.FromMinutes(2));
+        Assert.False((await AuthenticateAsync(options, responses, memoryCache)).Succeeded);
+        Assert.Equal(2, responses.CallCount);
+    }
+
+    [Fact]
+    public async Task AuthenticateAsync_WithoutTokenExpiration_StillCachesResult()
+    {
+        var responses = new QueueHttpMessageHandler();
+        responses.EnqueueResponse(CreateActiveResponse());
+
+        using var memoryCache = new MemoryCache(new MemoryCacheOptions());
+        var options = CreateCachingOptions(new ManualTimeProvider());
+
+        Assert.True((await AuthenticateAsync(options, responses, memoryCache)).Succeeded);
+        Assert.True((await AuthenticateAsync(options, responses, memoryCache)).Succeeded);
+        Assert.Equal(1, responses.CallCount);
+    }
+
+    [Fact]
+    public async Task AuthenticateAsync_ExposesUserAndOrganizationIdClaims()
+    {
+        var responses = new QueueHttpMessageHandler();
+        responses.EnqueueResponse(CreateJsonResponse(
+            "{\"active\":true,\"sub\":\"user-1\",\"urn:zitadel:iam:user:resourceowner:id\":\"org-1\"}"));
+
+        using var memoryCache = new MemoryCache(new MemoryCacheOptions());
+        var result = await AuthenticateAsync(CreateCachingOptions(new ManualTimeProvider()), responses, memoryCache);
+
+        Assert.Equal("user-1", result.Principal?.FindFirst(ZitadelClaimTypes.UserId)?.Value);
+        Assert.Equal("org-1", result.Principal?.FindFirst(ZitadelClaimTypes.OrganizationId)?.Value);
+    }
+
+    [Fact]
     public async Task AuthenticateAsync_SanitizesRequestPathBeforeLogging()
     {
         var options = new ZitadelIntrospectionOptions
@@ -307,12 +358,69 @@ public class ZitadelIntrospectionHandlerSecurityTests
         }
     }
 
+    private static ZitadelIntrospectionOptions CreateCachingOptions(TimeProvider timeProvider)
+    {
+        return new ZitadelIntrospectionOptions
+        {
+            Authority = "https://example.com",
+            ClientId = "client-id",
+            ClientSecret = "client-secret",
+            InactiveTokenRetryCount = 0,
+            TimeProvider = timeProvider
+        };
+    }
+
+    private static Task<AuthenticateResult> AuthenticateAsync(
+        ZitadelIntrospectionOptions options,
+        HttpMessageHandler messageHandler,
+        IMemoryCache memoryCache)
+    {
+        var httpClientFactory = Substitute.For<IHttpClientFactory>();
+        httpClientFactory.CreateClient(Arg.Any<string>())
+            .Returns(_ => new HttpClient(messageHandler, disposeHandler: false));
+
+        var context = new DefaultHttpContext();
+        context.Request.Headers.Authorization = "Bearer opaque-token";
+
+        var handler = CreateInitializedHandler(
+            options,
+            httpClientFactory: httpClientFactory,
+            httpContext: context,
+            memoryCache: memoryCache);
+
+        return ((IAuthenticationHandler)handler).AuthenticateAsync();
+    }
+
     private static HttpResponseMessage CreateActiveResponse()
+    {
+        return CreateJsonResponse("{\"active\":true,\"sub\":\"user-1\"}");
+    }
+
+    private static HttpResponseMessage CreateActiveResponse(DateTimeOffset expiresAt)
+    {
+        return CreateJsonResponse($"{{\"active\":true,\"sub\":\"user-1\",\"exp\":{expiresAt.ToUnixTimeSeconds()}}}");
+    }
+
+    private static HttpResponseMessage CreateInactiveResponse()
+    {
+        return CreateJsonResponse("{\"active\":false}");
+    }
+
+    private static HttpResponseMessage CreateJsonResponse(string json)
     {
         return new HttpResponseMessage(HttpStatusCode.OK)
         {
-            Content = new StringContent("{\"active\":true,\"sub\":\"user-1\"}", Encoding.UTF8, "application/json")
+            Content = new StringContent(json, Encoding.UTF8, "application/json")
         };
+    }
+
+    private sealed class ManualTimeProvider : TimeProvider
+    {
+        private DateTimeOffset _utcNow = DateTimeOffset.UtcNow;
+
+        public override DateTimeOffset GetUtcNow() => _utcNow;
+
+        public void Advance(TimeSpan duration) => _utcNow += duration;
     }
 
     private sealed class StaticOptionsMonitor(ZitadelIntrospectionOptions options) : IOptionsMonitor<ZitadelIntrospectionOptions>

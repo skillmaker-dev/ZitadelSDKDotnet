@@ -21,14 +21,15 @@ public static class ZitadelClaimTypes
     public const string ProjectRoles = "urn:zitadel:iam:org:project:roles";
 
     /// <summary>
-    /// The claim type for user ID.
+    /// The claim type for user ID (the standard OIDC subject claim).
     /// </summary>
-    public const string UserId = "urn:zitadel:iam:user:id";
+    public const string UserId = "sub";
 
     /// <summary>
-    /// The claim type for organization ID.
+    /// The claim type for the ID of the organization the user belongs to.
+    /// ZITADEL only sends it when the "urn:zitadel:iam:user:resourceowner" scope is requested.
     /// </summary>
-    public const string OrganizationId = "urn:zitadel:iam:org:id";
+    public const string OrganizationId = "urn:zitadel:iam:user:resourceowner:id";
 
     /// <summary>
     /// The claim type for project ID.

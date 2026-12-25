@@ -44,13 +44,11 @@ public class JwtProfileConfig
         (!string.IsNullOrWhiteSpace(UserId) || !string.IsNullOrWhiteSpace(AppId) || !string.IsNullOrWhiteSpace(ClientId));
 
     /// <summary>
-    /// Gets the effective user ID for the JWT assertion.
-    /// Falls back to AppId or ClientId if UserId is not explicitly set.
-    /// For introspection, ClientId should be used for iss/sub claims.
+    /// Gets the iss/sub value for authenticating as an application, e.g. for introspection.
+    /// Prefers ClientId, then falls back to AppId and UserId.
     /// </summary>
-    private string GetEffectiveUserId()
+    private string GetApplicationSubject()
     {
-        // For introspection, prefer ClientId first (as per ZITADEL Application pattern)
         if (!string.IsNullOrWhiteSpace(ClientId))
             return ClientId;
         if (!string.IsNullOrWhiteSpace(AppId))
@@ -61,10 +59,11 @@ public class JwtProfileConfig
     }
 
     /// <summary>
-    /// Gets the effective user ID for the JWT assertion (public helper).
-    /// Falls back to AppId or ClientId if UserId is not explicitly set.
+    /// Gets the iss/sub value for authenticating as a service account.
+    /// ZITADEL requires the service account's user ID, so UserId wins over ClientId and AppId.
     /// </summary>
-    internal string GetUserId() => GetEffectiveUserId();
+    internal string GetServiceAccountSubject() =>
+        !string.IsNullOrWhiteSpace(UserId) ? UserId : GetApplicationSubject();
 
     /// <summary>
     /// Generates a signed JWT assertion for authentication with ZITADEL.
@@ -97,12 +96,12 @@ public class JwtProfileConfig
         var credentials = JwtSigningCredentialsFactory.CreateFromPem(Key, KeyId);
 
         var now = DateTime.UtcNow;
-        var effectiveUserId = GetEffectiveUserId();
+        var subject = GetApplicationSubject();
 
         var claims = new List<Claim>
         {
-            new(JwtRegisteredClaimNames.Sub, effectiveUserId),
-            new(JwtRegisteredClaimNames.Iss, effectiveUserId),
+            new(JwtRegisteredClaimNames.Sub, subject),
+            new(JwtRegisteredClaimNames.Iss, subject),
             new(JwtRegisteredClaimNames.Aud, normalizedAuthority),
             new(JwtRegisteredClaimNames.Iat, new DateTimeOffset(now).ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64),
             new(JwtRegisteredClaimNames.Exp, new DateTimeOffset(now.AddMinutes(5)).ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64)

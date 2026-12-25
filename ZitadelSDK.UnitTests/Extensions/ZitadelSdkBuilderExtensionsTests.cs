@@ -113,6 +113,28 @@ public class ZitadelSdkBuilderExtensionsTests
     }
 
     [Fact]
+    public void WithJwtAuth_ResolvesSdkWithoutExplicitHttpClientRegistration()
+    {
+        using var rsa = System.Security.Cryptography.RSA.Create(2048);
+        var privateKey = rsa.ExportPkcs8PrivateKeyPem();
+
+        var services = new ServiceCollection();
+        services.AddLogging();
+
+        services.AddZitadelSdk(options => options.Authority = "https://example.com")
+            .WithJwtAuth(config =>
+            {
+                config.KeyId = "key-id";
+                config.Key = privateKey;
+                config.UserId = "user-id";
+            });
+
+        using var provider = services.BuildServiceProvider();
+
+        Assert.NotNull(provider.GetRequiredService<IZitadelSdk>());
+    }
+
+    [Fact]
     public void WithJwtAuth_MissingSection_Throws()
     {
         // Arrange

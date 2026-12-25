@@ -228,6 +228,18 @@ public static class ZitadelAuthenticationExtensions
             {
                 OnTokenValidated = context =>
                 {
+                    // ASP.NET Core renames "sub" to NameIdentifier by default, so expose it under its original name too
+                    if (context.Principal?.Identity is ClaimsIdentity userIdentity
+                        && !userIdentity.HasClaim(c => c.Type == ZitadelClaimTypes.UserId)
+                        && userIdentity.FindFirst(ClaimTypes.NameIdentifier) is { } subject)
+                    {
+                        userIdentity.AddClaim(new Claim(
+                            ZitadelClaimTypes.UserId,
+                            subject.Value,
+                            subject.ValueType,
+                            subject.Issuer));
+                    }
+
                     // Transform ZITADEL role claims
                     var roleClaims = context.Principal?.Claims
                         .Where(c => c.Type == zitadelOptions.RoleClaimType)
