@@ -491,7 +491,7 @@ namespace Zitadel.Resources.User.V3alpha {
       /// <summary>
       /// Search users
       ///
-      /// Search all matching users. By default, we will return all users of your instance.
+      /// Search all matching users. By default, the first 100 users of your instance are returned (the default and the maximum limit of 1000 can be configured).
       /// Make sure to include a limit and sorting for pagination.
       /// </summary>
       /// <param name="request">The request received from the client.</param>
@@ -1055,7 +1055,7 @@ namespace Zitadel.Resources.User.V3alpha {
       /// <summary>
       /// Search users
       ///
-      /// Search all matching users. By default, we will return all users of your instance.
+      /// Search all matching users. By default, the first 100 users of your instance are returned (the default and the maximum limit of 1000 can be configured).
       /// Make sure to include a limit and sorting for pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
@@ -1071,7 +1071,7 @@ namespace Zitadel.Resources.User.V3alpha {
       /// <summary>
       /// Search users
       ///
-      /// Search all matching users. By default, we will return all users of your instance.
+      /// Search all matching users. By default, the first 100 users of your instance are returned (the default and the maximum limit of 1000 can be configured).
       /// Make sure to include a limit and sorting for pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
@@ -1085,7 +1085,7 @@ namespace Zitadel.Resources.User.V3alpha {
       /// <summary>
       /// Search users
       ///
-      /// Search all matching users. By default, we will return all users of your instance.
+      /// Search all matching users. By default, the first 100 users of your instance are returned (the default and the maximum limit of 1000 can be configured).
       /// Make sure to include a limit and sorting for pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
@@ -1101,7 +1101,7 @@ namespace Zitadel.Resources.User.V3alpha {
       /// <summary>
       /// Search users
       ///
-      /// Search all matching users. By default, we will return all users of your instance.
+      /// Search all matching users. By default, the first 100 users of your instance are returned (the default and the maximum limit of 1000 can be configured).
       /// Make sure to include a limit and sorting for pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>

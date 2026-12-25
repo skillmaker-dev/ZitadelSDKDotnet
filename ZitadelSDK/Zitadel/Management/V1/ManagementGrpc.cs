@@ -4774,6 +4774,8 @@ namespace Zitadel.Management.V1 {
       /// Deprecated: use [organization service v2 AddOrganizationDomain](apis/resources/org_service_v2/zitadel-org-v-2-organization-service-add-organization-domain.api.mdx) instead.
       ///
       /// Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
+      /// Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+      /// or to mark an already added, pending domain as verified. This additionally requires the `org.domain.verify` permission.
       /// </summary>
       /// <param name="request">The request received from the client.</param>
       /// <param name="context">The context of the server-side call handler being invoked.</param>
@@ -11528,6 +11530,8 @@ namespace Zitadel.Management.V1 {
       /// Deprecated: use [organization service v2 AddOrganizationDomain](apis/resources/org_service_v2/zitadel-org-v-2-organization-service-add-organization-domain.api.mdx) instead.
       ///
       /// Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
+      /// Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+      /// or to mark an already added, pending domain as verified. This additionally requires the `org.domain.verify` permission.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
@@ -11545,6 +11549,8 @@ namespace Zitadel.Management.V1 {
       /// Deprecated: use [organization service v2 AddOrganizationDomain](apis/resources/org_service_v2/zitadel-org-v-2-organization-service-add-organization-domain.api.mdx) instead.
       ///
       /// Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
+      /// Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+      /// or to mark an already added, pending domain as verified. This additionally requires the `org.domain.verify` permission.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="options">The options for the call.</param>
@@ -11560,6 +11566,8 @@ namespace Zitadel.Management.V1 {
       /// Deprecated: use [organization service v2 AddOrganizationDomain](apis/resources/org_service_v2/zitadel-org-v-2-organization-service-add-organization-domain.api.mdx) instead.
       ///
       /// Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
+      /// Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+      /// or to mark an already added, pending domain as verified. This additionally requires the `org.domain.verify` permission.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
@@ -11577,6 +11585,8 @@ namespace Zitadel.Management.V1 {
       /// Deprecated: use [organization service v2 AddOrganizationDomain](apis/resources/org_service_v2/zitadel-org-v-2-organization-service-add-organization-domain.api.mdx) instead.
       ///
       /// Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
+      /// Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+      /// or to mark an already added, pending domain as verified. This additionally requires the `org.domain.verify` permission.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="options">The options for the call.</param>

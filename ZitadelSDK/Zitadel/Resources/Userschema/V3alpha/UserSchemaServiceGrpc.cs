@@ -143,7 +143,7 @@ namespace Zitadel.Resources.Userschema.V3alpha {
       /// <summary>
       /// Search user schemas
       ///
-      /// Search all matching user schemas. By default, we will return all user schema of your instance. Make sure to include a limit and sorting for pagination.
+      /// Search all matching user schemas. By default, the first 100 user schemas of your instance are returned (the default and the maximum limit of 1000 can be configured). Make sure to include a limit and sorting for pagination.
       /// </summary>
       /// <param name="request">The request received from the client.</param>
       /// <param name="context">The context of the server-side call handler being invoked.</param>
@@ -270,7 +270,7 @@ namespace Zitadel.Resources.Userschema.V3alpha {
       /// <summary>
       /// Search user schemas
       ///
-      /// Search all matching user schemas. By default, we will return all user schema of your instance. Make sure to include a limit and sorting for pagination.
+      /// Search all matching user schemas. By default, the first 100 user schemas of your instance are returned (the default and the maximum limit of 1000 can be configured). Make sure to include a limit and sorting for pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
@@ -285,7 +285,7 @@ namespace Zitadel.Resources.Userschema.V3alpha {
       /// <summary>
       /// Search user schemas
       ///
-      /// Search all matching user schemas. By default, we will return all user schema of your instance. Make sure to include a limit and sorting for pagination.
+      /// Search all matching user schemas. By default, the first 100 user schemas of your instance are returned (the default and the maximum limit of 1000 can be configured). Make sure to include a limit and sorting for pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="options">The options for the call.</param>
@@ -298,7 +298,7 @@ namespace Zitadel.Resources.Userschema.V3alpha {
       /// <summary>
       /// Search user schemas
       ///
-      /// Search all matching user schemas. By default, we will return all user schema of your instance. Make sure to include a limit and sorting for pagination.
+      /// Search all matching user schemas. By default, the first 100 user schemas of your instance are returned (the default and the maximum limit of 1000 can be configured). Make sure to include a limit and sorting for pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="headers">The initial metadata to send with the call. This parameter is optional.</param>
@@ -313,7 +313,7 @@ namespace Zitadel.Resources.Userschema.V3alpha {
       /// <summary>
       /// Search user schemas
       ///
-      /// Search all matching user schemas. By default, we will return all user schema of your instance. Make sure to include a limit and sorting for pagination.
+      /// Search all matching user schemas. By default, the first 100 user schemas of your instance are returned (the default and the maximum limit of 1000 can be configured). Make sure to include a limit and sorting for pagination.
       /// </summary>
       /// <param name="request">The request to send to the server.</param>
       /// <param name="options">The options for the call.</param>
