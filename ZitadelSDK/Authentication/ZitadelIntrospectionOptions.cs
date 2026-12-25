@@ -103,6 +103,13 @@ public class ZitadelIntrospectionOptions : AuthenticationSchemeOptions
     public string RoleClaimType { get; set; } = ClaimTypes.Role;
 
     /// <summary>
+    /// Gets or sets the ID of the ZITADEL project to read roles from. Roles from other projects are ignored.
+    /// Needed for tokens of service accounts, which only contain roles per project.
+    /// Has no effect when <see cref="RoleClaimType" /> is changed.
+    /// </summary>
+    public string? ProjectId { get; set; }
+
+    /// <summary>
     /// Gets or sets custom token retriever logic.
     /// </summary>
     public Func<HttpRequest, string?>? TokenRetriever { get; set; }

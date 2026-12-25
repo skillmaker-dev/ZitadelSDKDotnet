@@ -468,11 +468,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 ```
 
-**Roles in service account tokens**: ZITADEL only sends the project-specific role claim in JWTs issued to service accounts, so roles are not picked up by default. Point `RoleClaimType` at your project to read them:
+**Roles in service account tokens**: ZITADEL only sends the project-specific role claim in JWTs issued to service accounts, so roles are not picked up by default. Set `ProjectId` to read them:
 
 ```csharp
-options.RoleClaimType = "urn:zitadel:iam:org:project:your-project-id:roles";
+options.ProjectId = "your-project-id";
 ```
+
+This works for users and service accounts, and ignores roles from other projects. `AddZitadelIntrospection` has the same option.
 
 **⚠️ Important**: JWT Bearer validation only works with **JWT access tokens**. If ZITADEL is configured to issue **opaque access tokens**, you must use **OAuth2 Introspection** instead.
 

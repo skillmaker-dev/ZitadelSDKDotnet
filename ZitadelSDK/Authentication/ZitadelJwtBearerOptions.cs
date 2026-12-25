@@ -62,4 +62,11 @@ public class ZitadelJwtBearerOptions
     /// Gets or sets the role claim type.
     /// </summary>
     public string RoleClaimType { get; set; } = ZitadelClaimTypes.ProjectRoles;
+
+    /// <summary>
+    /// Gets or sets the ID of the ZITADEL project to read roles from. Roles from other projects are ignored.
+    /// Needed for tokens of service accounts, which only contain roles per project.
+    /// Has no effect when <see cref="RoleClaimType" /> is changed.
+    /// </summary>
+    public string? ProjectId { get; set; }
 }

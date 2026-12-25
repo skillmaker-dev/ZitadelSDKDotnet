@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
-using System.Text.Json;
 using ZitadelSDK.Authentication;
 
 namespace ZitadelSDK.Extensions;
@@ -48,6 +48,7 @@ public static class ZitadelAuthenticationExtensions
         {
             options.RoleClaimType = ZitadelClaimTypes.Role;
             configureOptions?.Invoke(options);
+            options.RoleClaimType = ZitadelRoleMapper.GetRoleClaimType(options.RoleClaimType, options.ProjectId);
 
             // Configure role claim transformation
             var previousOnTokenValidated = options.Events.OnTokenValidated;
@@ -55,57 +56,11 @@ public static class ZitadelAuthenticationExtensions
             {
                 await previousOnTokenValidated(context);
 
-                var roleClaims = context.Principal?.Claims.Where(c => c.Type == context.Options.RoleClaimType);
-                if (roleClaims is null)
-                {
-                    return;
-                }
-
-                var claims = new List<Claim>();
-
-                foreach (var roleClaim in roleClaims)
-                {
-                    try
-                    {
-                        // ZITADEL role structure: {"role-key": {"org-id": "org-name"}}
-                        var parsed = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(roleClaim.Value);
-                        if (parsed is null)
-                        {
-                            continue;
-                        }
-
-                        foreach (var (role, orgs) in parsed)
-                        {
-                            foreach (var orgId in orgs.Keys)
-                            {
-                                claims.Add(new Claim(
-                                    ZitadelClaimTypes.OrganizationRole(orgId),
-                                    role,
-                                    ClaimValueTypes.String,
-                                    context.Options.ClaimsIssuer));
-                            }
-
-                            claims.Add(new Claim(
-                                ClaimTypes.Role,
-                                role,
-                                ClaimValueTypes.String,
-                                context.Options.ClaimsIssuer));
-                        }
-                    }
-                    catch (JsonException ex)
-                    {
-                        var logger = context.HttpContext.RequestServices
-                            .GetService<ILoggerFactory>()
-                            ?.CreateLogger(typeof(ZitadelAuthenticationExtensions));
-                        logger?.LogWarning(ex, "Failed to parse ZITADEL role claim: {ClaimValue}", roleClaim.Value);
-                        continue;
-                    }
-                }
-
-                if (claims.Count != 0)
-                {
-                    context.Principal?.AddIdentity(new ClaimsIdentity(claims));
-                }
+                ZitadelRoleMapper.AddRoles(
+                    context.Principal,
+                    context.Options.RoleClaimType,
+                    context.Options.ClaimsIssuer,
+                    CreateLogger(context.HttpContext));
             };
         });
     }
@@ -149,6 +104,8 @@ public static class ZitadelAuthenticationExtensions
                 throw new InvalidOperationException("ZITADEL Authority must be configured.");
             }
 
+            var roleClaimType = ZitadelRoleMapper.GetRoleClaimType(zitadelOptions.RoleClaimType, zitadelOptions.ProjectId);
+
             // Configure JWT Bearer options
             options.Authority = zitadelOptions.Authority;
             options.RequireHttpsMetadata = zitadelOptions.RequireHttpsMetadata;
@@ -161,7 +118,7 @@ public static class ZitadelAuthenticationExtensions
                 ValidateLifetime = zitadelOptions.ValidateLifetime,
                 ClockSkew = zitadelOptions.ClockSkew,
                 NameClaimType = zitadelOptions.NameClaimType,
-                RoleClaimType = zitadelOptions.RoleClaimType,
+                RoleClaimType = roleClaimType,
                 ValidateAudience = zitadelOptions.ValidateAudience
             };
 
@@ -195,64 +152,18 @@ public static class ZitadelAuthenticationExtensions
                             subject.Issuer));
                     }
 
-                    // Transform ZITADEL role claims
-                    var roleClaims = context.Principal?.Claims
-                        .Where(c => c.Type == zitadelOptions.RoleClaimType)
-                        .ToList();
-
-                    if (roleClaims != null && roleClaims.Count != 0)
-                    {
-                        var newClaims = new List<Claim>();
-
-                        foreach (var roleClaim in roleClaims)
-                        {
-                            try
-                            {
-                                // Parse ZITADEL role structure: {"role-key": {"org-id": "org-name"}}
-                                var roleDict = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(roleClaim.Value);
-                                if (roleDict != null)
-                                {
-                                    foreach (var (role, orgs) in roleDict)
-                                    {
-                                        foreach (var orgId in orgs.Keys)
-                                        {
-                                            // Add organization-specific role
-                                            newClaims.Add(new Claim(
-                                                ZitadelClaimTypes.OrganizationRole(orgId),
-                                                role,
-                                                ClaimValueTypes.String,
-                                                context.Options.ClaimsIssuer));
-                                        }
-
-                                        // Add standard role claim
-                                        newClaims.Add(new Claim(
-                                            ClaimTypes.Role,
-                                            role,
-                                            ClaimValueTypes.String,
-                                            context.Options.ClaimsIssuer));
-                                    }
-                                }
-                            }
-                            catch (JsonException ex)
-                            {
-                                var logger = context.HttpContext.RequestServices
-                                    .GetService<ILoggerFactory>()
-                                    ?.CreateLogger(typeof(ZitadelAuthenticationExtensions));
-                                logger?.LogWarning(ex, "Failed to parse ZITADEL role claim: {ClaimValue}", roleClaim.Value);
-                                continue;
-                            }
-                        }
-
-                        if (newClaims.Count != 0)
-                        {
-                            var identity = new ClaimsIdentity(newClaims);
-                            context.Principal?.AddIdentity(identity);
-                        }
-                    }
+                    ZitadelRoleMapper.AddRoles(
+                        context.Principal,
+                        roleClaimType,
+                        context.Options.ClaimsIssuer,
+                        CreateLogger(context.HttpContext));
 
                     return Task.CompletedTask;
                 }
             };
         });
     }
+
+    private static ILogger CreateLogger(HttpContext context) =>
+        context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(ZitadelAuthenticationExtensions));
 }

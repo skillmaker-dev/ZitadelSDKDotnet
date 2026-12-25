@@ -35,6 +35,23 @@ public class ApiAuthenticationTests(ZitadelFixture zitadel)
     }
 
     [Fact]
+    public async Task Introspection_WithProjectId_ReadsRolesOfThatProject()
+    {
+        AssertAuthenticatedAs(zitadel.OpaqueTokenUser, await IntrospectForProjectAsync(zitadel.OpaqueTokenUser.ProjectId));
+
+        var otherProject = await IntrospectForProjectAsync("another-project");
+        Assert.True(otherProject.Succeeded);
+        Assert.False(otherProject.Principal!.IsInRole(ZitadelFixture.RoleKey));
+
+        Task<AuthenticateResult> IntrospectForProjectAsync(string projectId) =>
+            IntrospectAsync(zitadel.OpaqueTokenUser.AccessToken, options =>
+            {
+                options.JwtProfile = zitadel.ApiKey;
+                options.ProjectId = projectId;
+            });
+    }
+
+    [Fact]
     public async Task Introspection_RejectsUnknownToken()
     {
         var result = await IntrospectAsync("unknown-token", options =>
@@ -80,8 +97,7 @@ public class ApiAuthenticationTests(ZitadelFixture zitadel)
             options.Authority = zitadel.Authority;
             options.RequireHttpsMetadata = false;
             options.Audience = audience;
-            // ZITADEL only puts the project-specific role claim in service account tokens
-            options.RoleClaimType = $"urn:zitadel:iam:org:project:{zitadel.JwtTokenUser.ProjectId}:roles";
+            options.ProjectId = zitadel.JwtTokenUser.ProjectId;
         }));
     }
 

@@ -37,6 +37,16 @@ public static class ZitadelClaimTypes
     public const string ProjectId = "urn:zitadel:iam:org:project:id";
 
     /// <summary>
+    /// Creates the claim type that holds the roles of a specific project.
+    /// </summary>
+    /// <param name="projectId">The project ID.</param>
+    /// <returns>The formatted claim type.</returns>
+    public static string ProjectRolesFor(string projectId)
+    {
+        return $"urn:zitadel:iam:org:project:{projectId}:roles";
+    }
+
+    /// <summary>
     /// Creates an organization-specific role claim type.
     /// </summary>
     /// <param name="organizationId">The organization ID.</param>
