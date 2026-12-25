@@ -11,7 +11,6 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddHttpClient();
 
 // ========================================
 // ZITADEL SDK Configuration
@@ -50,7 +49,6 @@ builder.Services.AddZitadelClient<SettingsService.SettingsServiceClient>()
 //         config.KeyId = "your-key-id";
 //         config.Key = "-----BEGIN RSA PRIVATE KEY-----...";
 //         config.UserId = "user-id";
-//         config.AppId = "app-id";
 //     });
 
 // Auto-load from appsettings.json (requires: using ZitadelTest.Extensions;)
@@ -81,14 +79,16 @@ builder.Services.AddAuthentication(options =>
     })
     .AddZitadelIntrospection("ZITADEL-Introspection", options =>
     {
-        options.Authority = builder.Configuration["ServiceAdmin:Authority"]!;
-        options.ClientId = builder.Configuration["ServiceAdmin:JwtProfile:ClientId"]!;
-        options.ClientSecret = builder.Configuration["ServiceAdmin:JwtProfile:ClientSecret"]!;
+        options.Authority = builder.Configuration["Zitadel:Authority"];
+        options.ClientId = builder.Configuration["Zitadel:ClientId"];
+        options.ClientSecret = builder.Configuration["Zitadel:ClientSecret"];
+        options.ProjectId = builder.Configuration["Zitadel:ProjectId"];
     })
     .AddZitadelJwtBearer("ZITADEL", options =>
     {
-        options.Authority = builder.Configuration["ServiceAdmin:Authority"]!;
-        options.Audience = builder.Configuration["ServiceAdmin:JwtProfile:ClientId"]!;
+        options.Authority = builder.Configuration["Zitadel:Authority"]!;
+        options.Audience = builder.Configuration["Zitadel:ProjectId"];
+        options.ProjectId = builder.Configuration["Zitadel:ProjectId"];
     });
 
 

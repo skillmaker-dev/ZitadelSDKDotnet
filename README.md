@@ -569,8 +569,8 @@ public IActionResult GetAdminDashboard()
 
 | Error                                      | Solution                                                                                                                                                                                                |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **"No credential provider configured"**    | Ensure you have added either `.WithJwtAuth()` or `.WithPatAuth()` after `AddZitadelSdk()` in `Program.cs`.                                                                                              |
-| **"JWT Profile configuration is invalid"** | Verify that `KeyId`, `Key`, and `UserId` are all present and correctly formatted in your configuration for the `JwtProfile` section.                                                                    |
+| **"Unable to resolve service for type '...IZitadelCredentialProvider'"** | Ensure you have added either `.WithJwtAuth()` or `.WithPatAuth()` after `AddZitadelSdk()` in `Program.cs`. |
+| **"JWT Profile configuration is invalid"** | Verify that `KeyId`, `Key`, and `UserId` are all present in the `JwtProfile` section, and that `Key` is the complete RSA private key in PEM format. |
 | **"Unauthenticated" with gRPC calls**      | Check that your SDK's PAT or JWT Profile credentials are correct and that the service account has the necessary permissions (**IAM Owner** or **Org Owner** role) in ZITADEL.                           |
 | **"401 Unauthorized" on API endpoints**    | This is an API authentication issue, not an SDK one. Check if the token sent by the client is valid, not expired, and that your `AddZitadelJwtBearer` or `AddZitadelIntrospection` options are correct. |
 | **"Zitadel authority must be provided"**   | Make sure the `Authority` property is set in the `ServiceAdmin` section of your `appsettings.json`.                                                                                                     |
