@@ -24,6 +24,7 @@ A comprehensive ASP.NET Core SDK for integrating with ZITADEL, featuring central
 - [🔐 Authentication for Web APIs](#-authentication-for-web-apis)
 - [📚 Examples](#-examples)
 - [🐛 Troubleshooting](#-troubleshooting)
+- [🧪 Running the Tests](#-running-the-tests)
 - [🔒 Security Best Practices](#-security-best-practices)
 
 ---
@@ -467,6 +468,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 ```
 
+**Roles in service account tokens**: ZITADEL only sends the project-specific role claim in JWTs issued to service accounts, so roles are not picked up by default. Point `RoleClaimType` at your project to read them:
+
+```csharp
+options.RoleClaimType = "urn:zitadel:iam:org:project:your-project-id:roles";
+```
+
 **⚠️ Important**: JWT Bearer validation only works with **JWT access tokens**. If ZITADEL is configured to issue **opaque access tokens**, you must use **OAuth2 Introspection** instead.
 
 ### Choosing Between JWT Bearer and Introspection
@@ -565,6 +572,17 @@ public IActionResult GetAdminDashboard()
 | **"Unauthenticated" with gRPC calls**      | Check that your SDK's PAT or JWT Profile credentials are correct and that the service account has the necessary permissions (**IAM Owner** or **Org Owner** role) in ZITADEL.                           |
 | **"401 Unauthorized" on API endpoints**    | This is an API authentication issue, not an SDK one. Check if the token sent by the client is valid, not expired, and that your `AddZitadelJwtBearer` or `AddZitadelIntrospection` options are correct. |
 | **"Zitadel authority must be provided"**   | Make sure the `Authority` property is set in the `ServiceAdmin` section of your `appsettings.json`.                                                                                                     |
+
+---
+
+## 🧪 Running the Tests
+
+```bash
+dotnet test ZitadelSDK.UnitTests
+dotnet test ZitadelSDK.IntegrationTests
+```
+
+The integration tests start a real ZITADEL instance in containers, so they need Docker. Set `ZITADEL_TEST_VERSION` (e.g. `v4.23.2`) to run them against another ZITADEL release.
 
 ---
 

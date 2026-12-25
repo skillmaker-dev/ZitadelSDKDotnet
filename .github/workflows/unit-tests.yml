@@ -27,4 +27,4 @@ jobs:
       run: dotnet build ZitadelSDK.slnx --configuration Release --no-restore
 
     - name: Test
-      run: dotnet test ZitadelSDK.slnx --configuration Release --no-build --verbosity normal
+      run: dotnet test ZitadelSDK.UnitTests --configuration Release --no-build --verbosity normal
