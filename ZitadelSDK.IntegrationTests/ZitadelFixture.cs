@@ -27,13 +27,12 @@ public sealed class ZitadelCollection : ICollectionFixture<ZitadelFixture>
 
 /// <summary>
 /// Starts a real ZITADEL instance and creates the resources the tests need.
-/// Set ZITADEL_TEST_VERSION to run against a different ZITADEL release.
+/// Uses the release the SDK was generated from; set ZITADEL_TEST_VERSION to run against a different ZITADEL release.
 /// </summary>
 public sealed class ZitadelFixture : IAsyncLifetime
 {
     public const string RoleKey = "sdk-tester";
 
-    private const string DefaultZitadelVersion = "v4.23.2";
     private const string PostgresAlias = "postgres";
     private const string PostgresCredential = "postgres";
     private const string KeyPath = "/sdk-tests-key.json";
@@ -63,7 +62,7 @@ public sealed class ZitadelFixture : IAsyncLifetime
         var version = Environment.GetEnvironmentVariable("ZITADEL_TEST_VERSION");
         if (string.IsNullOrWhiteSpace(version))
         {
-            version = DefaultZitadelVersion;
+            version = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "ZITADEL_VERSION")).Trim();
         }
 
         _zitadel = new ContainerBuilder($"ghcr.io/zitadel/zitadel:{version}")
