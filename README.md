@@ -582,7 +582,13 @@ dotnet test ZitadelSDK.UnitTests
 dotnet test ZitadelSDK.IntegrationTests
 ```
 
-The integration tests start a real ZITADEL instance in containers, so they need Docker. Set `ZITADEL_TEST_VERSION` (e.g. `v4.23.2`) to run them against another ZITADEL release.
+The integration tests start a real ZITADEL instance in containers, so they need Docker. They use the release in `ZITADEL_VERSION`, which the SDK's gRPC code is generated from. Set `ZITADEL_TEST_VERSION` (e.g. `v4.23.2`) to run them against another ZITADEL release.
+
+A daily workflow opens a pull request when a new ZITADEL release changes the API. To update by hand (needs Bash, Git and Node.js):
+
+```bash
+scripts/update-zitadel.sh v4.23.2
+```
 
 ---
 

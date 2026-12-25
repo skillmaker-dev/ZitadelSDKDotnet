@@ -1,0 +1,122 @@
+name: Update ZITADEL API
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: ZITADEL release to update to, e.g. v4.23.2 (empty uses the latest)
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: update-zitadel
+
+env:
+  BRANCH: automation/update-zitadel
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Find ZITADEL version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          current="$(tr -d '[:space:]' < ZITADEL_VERSION)"
+          latest="${REQUESTED:-$(gh api repos/zitadel/zitadel/releases/latest --jq .tag_name)}"
+          title="feat: update ZITADEL API to $latest"
+          update=true
+
+          if [[ -z "$REQUESTED" ]]; then
+            newest="$(printf '%s\n' "$current" "$latest" | sort -V | tail -1)"
+            if [[ "$latest" == "$current" || "$newest" == "$current" ]]; then
+              echo "Already on $current."
+              update=false
+            # Includes closed pull requests, so a rejected update is not opened again every day
+            elif gh pr list --state all --head "$BRANCH" --limit 100 --json title --jq '.[].title' | grep -Fxq "$title"; then
+              echo "There already is a pull request for $latest."
+              update=false
+            fi
+          fi
+
+          {
+            echo "current=$current"
+            echo "latest=$latest"
+            echo "title=$title"
+            echo "update=$update"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Regenerate code
+        id: generate
+        if: steps.version.outputs.update == 'true'
+        env:
+          LATEST: ${{ steps.version.outputs.latest }}
+        run: |
+          scripts/update-zitadel.sh "$LATEST" "$RUNNER_TEMP/breaking.txt"
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pull requests opened with the built-in token do not trigger other workflows, so this needs its own token
+      - name: Open pull request
+        if: steps.generate.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.ZITADEL_UPDATE_TOKEN }}
+          CURRENT: ${{ steps.version.outputs.current }}
+          LATEST: ${{ steps.version.outputs.latest }}
+          TITLE: ${{ steps.version.outputs.title }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::The ZITADEL_UPDATE_TOKEN secret is missing"
+            exit 1
+          fi
+
+          {
+            echo "Regenerates the gRPC code from ZITADEL $LATEST (previously $CURRENT)."
+            echo
+            if [[ -s "$RUNNER_TEMP/breaking.txt" ]]; then
+              echo "## ⚠️ Breaking API changes"
+              echo
+              echo "Release this as a new **major** version."
+              echo
+              echo '```'
+              head -c 30000 "$RUNNER_TEMP/breaking.txt"
+              echo '```'
+            else
+              echo "No breaking API changes found. Release this as a new **minor** version."
+            fi
+            echo
+            echo "- [ZITADEL release notes](https://github.com/zitadel/zitadel/releases/tag/$LATEST)"
+            echo "- [All ZITADEL changes](https://github.com/zitadel/zitadel/compare/$CURRENT...$LATEST)"
+            echo
+            echo "The integration tests on this pull request run against ZITADEL $LATEST. This branch is overwritten when a newer version is released, so don't push to it."
+          } > "$RUNNER_TEMP/body.md"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          git switch -C "$BRANCH"
+          git add ZITADEL_VERSION ZitadelSDK
+          git commit -m "$TITLE"
+          git push --force origin "$BRANCH"
+
+          open_pr="$(gh pr list --state open --head "$BRANCH" --json number --jq '.[0].number')"
+          if [[ -n "$open_pr" ]]; then
+            gh pr edit "$open_pr" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base "$GITHUB_REF_NAME" --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi
