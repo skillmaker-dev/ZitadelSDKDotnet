@@ -38,6 +38,19 @@ public class ZitadelHealthChecksExtensionsTests
     }
 
     [Fact]
+    public void AddZitadel_CreatesHealthCheckWithoutExplicitHttpClientRegistration()
+    {
+        var services = new ServiceCollection();
+        services.AddHealthChecks().AddZitadel("https://example.com");
+
+        using var provider = services.BuildServiceProvider();
+        var options = provider.GetRequiredService<IOptions<HealthCheckServiceOptions>>().Value;
+        var registration = Assert.Single(options.Registrations);
+
+        Assert.IsType<ZitadelHealthCheck>(registration.Factory(provider));
+    }
+
+    [Fact]
     public async Task CheckHealth_WithNonHttpsAuthority_ReturnsUnhealthy()
     {
         var httpClientFactory = Substitute.For<IHttpClientFactory>();

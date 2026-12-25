@@ -49,10 +49,11 @@ internal sealed class ZitadelIntrospectionHandler(
         var cacheKey = GetCacheKey(token);
         if (Options.EnableCaching)
         {
-            if (_memoryCache.TryGetValue<AuthenticationTicket>(cacheKey, out var cachedTicket))
+            if (_memoryCache.TryGetValue<AuthenticationTicket>(cacheKey, out var cachedTicket)
+                && !(cachedTicket!.Properties.ExpiresUtc <= TimeProvider.GetUtcNow()))
             {
                 Logger.LogDebug("Introspection: Cache hit for token.");
-                return AuthenticateResult.Success(cachedTicket!);
+                return AuthenticateResult.Success(cachedTicket);
             }
 
             Logger.LogInformation("Introspection: Cache miss. Calling introspection endpoint. Authority={Authority}, JwtProfile={HasJwtProfile}, ClientId={ClientId}",
@@ -108,7 +109,7 @@ internal sealed class ZitadelIntrospectionHandler(
                 return AuthenticateResult.Fail("No principal produced from token introspection.");
             }
 
-            var properties = new AuthenticationProperties();
+            var properties = new AuthenticationProperties { ExpiresUtc = GetTokenExpiration(introspectionJson) };
             if (Options.SaveToken)
             {
                 properties.StoreTokens([new AuthenticationToken { Name = "access_token", Value = token }]);
@@ -118,8 +119,7 @@ internal sealed class ZitadelIntrospectionHandler(
 
             if (Options.EnableCaching)
             {
-                _memoryCache.Set(cacheKey, ticket, Options.CacheDuration);
-                Logger.LogDebug("Introspection: Result cached for {CacheDuration}.", Options.CacheDuration);
+                CacheTicket(cacheKey, ticket);
             }
 
             Logger.LogInformation("Introspection: Authentication succeeded.");
@@ -137,6 +137,40 @@ internal sealed class ZitadelIntrospectionHandler(
 
             return AuthenticateResult.Fail(exception);
         }
+    }
+
+    private void CacheTicket(string cacheKey, AuthenticationTicket ticket)
+    {
+        // Never keep a ticket longer than the token itself is valid
+        var cacheDuration = Options.CacheDuration;
+        if (ticket.Properties.ExpiresUtc - TimeProvider.GetUtcNow() is { } remainingLifetime
+            && remainingLifetime < cacheDuration)
+        {
+            cacheDuration = remainingLifetime;
+        }
+
+        if (cacheDuration <= TimeSpan.Zero)
+        {
+            Logger.LogDebug("Introspection: Result not cached because the cache duration or token lifetime is zero.");
+            return;
+        }
+
+        _memoryCache.Set(cacheKey, ticket, cacheDuration);
+        Logger.LogDebug("Introspection: Result cached for {CacheDuration}.", cacheDuration);
+    }
+
+    private static DateTimeOffset? GetTokenExpiration(JsonElement introspectionJson)
+    {
+        if (!introspectionJson.TryGetProperty("exp", out var expElement)
+            || expElement.ValueKind != JsonValueKind.Number
+            || !expElement.TryGetInt64(out var seconds)
+            || seconds < 0
+            || seconds > DateTimeOffset.MaxValue.ToUnixTimeSeconds())
+        {
+            return null;
+        }
+
+        return DateTimeOffset.FromUnixTimeSeconds(seconds);
     }
 
     private async Task<JsonElement> IntrospectWithRetryOnInactiveAsync(string token)

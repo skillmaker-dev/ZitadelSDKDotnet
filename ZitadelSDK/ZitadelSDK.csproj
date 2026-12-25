@@ -16,7 +16,7 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageTags>zitadel, sdk, auth, identity provider</PackageTags>
 		<PackageProjectUrl>https://github.com/skillmaker-dev/ZitadelSDKDotnet</PackageProjectUrl>
-		<Version>1.5.2</Version>
+		<Version>1.5.3</Version>
 		<RepositoryUrl>https://github.com/skillmaker-dev/ZitadelSDKDotnet</RepositoryUrl>
 		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
 	</PropertyGroup>
@@ -42,6 +42,8 @@
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<!-- Transitive via Microsoft.IdentityModel.Tokens; pinned to patch CVE-2026-128145 -->
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
 		<PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.11" />
 		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.22.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.11" />

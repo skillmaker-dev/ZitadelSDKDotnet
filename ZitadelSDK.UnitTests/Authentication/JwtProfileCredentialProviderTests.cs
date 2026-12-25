@@ -44,6 +44,45 @@ public class JwtProfileCredentialProviderTests
     }
 
     [Fact]
+    public async Task CreateCallCredentials_WithUserIdAndApplicationIds_SignsAssertionAsServiceAccount()
+    {
+        var config = CreateConfig();
+        config.UserId = "user-id";
+        config.AppId = "app-id";
+
+        var handler = new QueueHttpMessageHandler();
+        handler.EnqueueResponse(CreateTokenResponse("token-1", expiresIn: 3600));
+
+        var httpClientFactory = Substitute.For<IHttpClientFactory>();
+        httpClientFactory.CreateClient(Arg.Any<string>()).Returns(new HttpClient(handler));
+
+        var logger = Substitute.For<ILogger<JwtProfileCredentialProvider>>();
+        var provider = new JwtProfileCredentialProvider(config, httpClientFactory, logger);
+
+        await CallCredentialsTestHelper.InvokeAsync(provider.CreateCallCredentials("https://example.com"));
+
+        var form = await handler.LastRequest!.Content!.ReadAsStringAsync();
+        var assertion = form.Split('&').Single(field => field.StartsWith("assertion=", StringComparison.Ordinal))["assertion=".Length..];
+        var jwt = new JwtSecurityTokenHandler().ReadJwtToken(assertion);
+
+        Assert.Equal("user-id", jwt.Subject);
+        Assert.Equal("user-id", jwt.Issuer);
+    }
+
+    [Fact]
+    public async Task JwtProfileConfig_GetSignedJwtAsync_PrefersClientIdForIntrospection()
+    {
+        var config = CreateConfig();
+        config.UserId = "user-id";
+        config.AppId = "app-id";
+
+        var jwt = new JwtSecurityTokenHandler().ReadJwtToken(await config.GetSignedJwtAsync("https://example.com"));
+
+        Assert.Equal("client-id", jwt.Subject);
+        Assert.Equal("client-id", jwt.Issuer);
+    }
+
+    [Fact]
     public async Task CreateCallCredentials_InvalidAuthority_Throws()
     {
         // Arrange

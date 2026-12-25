@@ -188,12 +188,12 @@ public class JwtProfileCredentialProvider : IZitadelCredentialProvider
         var credentials = JwtSigningCredentialsFactory.CreateFromPem(_config.Key, _config.KeyId);
 
         var now = DateTime.UtcNow;
-        var effectiveUserId = _config.GetUserId();
+        var subject = _config.GetServiceAccountSubject();
 
         var claims = new List<Claim>
         {
-            new(JwtRegisteredClaimNames.Sub, effectiveUserId),
-            new(JwtRegisteredClaimNames.Iss, effectiveUserId),
+            new(JwtRegisteredClaimNames.Sub, subject),
+            new(JwtRegisteredClaimNames.Iss, subject),
             new(JwtRegisteredClaimNames.Aud, authority),
             new(JwtRegisteredClaimNames.Iat, new DateTimeOffset(now).ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64),
             new(JwtRegisteredClaimNames.Exp, new DateTimeOffset(now.AddMinutes(5)).ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64)

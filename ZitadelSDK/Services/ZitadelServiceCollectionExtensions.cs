@@ -64,6 +64,7 @@ public static class ZitadelServiceCollectionExtensions
 
     private static void RegisterSdk(IServiceCollection services)
     {
+        services.AddHttpClient();
         services.TryAddSingleton<IZitadelSdk, ZitadelSdk>();
     }
 }

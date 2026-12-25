@@ -62,6 +62,8 @@ public static class ZitadelHealthChecksExtensions
         ArgumentNullException.ThrowIfNull(builder);
         ArgumentException.ThrowIfNullOrWhiteSpace(authority);
 
+        builder.Services.AddHttpClient();
+
         return builder.AddTypeActivatedCheck<ZitadelHealthCheck>(
             name,
             failureStatus ?? HealthStatus.Unhealthy,

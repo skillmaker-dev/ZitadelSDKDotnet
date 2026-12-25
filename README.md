@@ -112,7 +112,6 @@ builder.Services.AddZitadelSdk(config =>
         config.KeyId = "your-key-id";
         config.Key = "-----BEGIN RSA PRIVATE KEY-----...";
         config.UserId = "user-id";
-        config.AppId = "app-id";
     });
 
 // ────────────────────────────────────────
@@ -451,6 +450,8 @@ builder.Services.AddAuthentication("ZITADEL")
     });
 ```
 
+Results are cached for `CacheDuration`, or until the token expires if that is sooner. A token that is revoked before it expires can still be accepted until its cache entry ends, so choose a shorter duration if you need faster revocation.
+
 ### JWT Bearer
 
 ```csharp
@@ -528,6 +529,8 @@ public IActionResult GetCurrentUser()
     return Ok(new { userId, userName, roles, organizationId = orgId });
 }
 ```
+
+> **Note**: ZITADEL only sends the organization ID when the client requests the `urn:zitadel:iam:user:resourceowner` scope. Without it, `orgId` is `null`.
 
 ### Example 3: Organization-Specific Role Authorization
 
