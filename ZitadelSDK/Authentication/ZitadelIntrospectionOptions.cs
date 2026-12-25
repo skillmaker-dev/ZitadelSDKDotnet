@@ -95,7 +95,7 @@ public class ZitadelIntrospectionOptions : AuthenticationSchemeOptions
     /// <summary>
     /// Gets or sets the claim type used as name claim.
     /// </summary>
-    public string NameClaimType { get; set; } = ClaimTypes.NameIdentifier;
+    public string NameClaimType { get; set; } = "name";
 
     /// <summary>
     /// Gets or sets the claim type used as role claim.

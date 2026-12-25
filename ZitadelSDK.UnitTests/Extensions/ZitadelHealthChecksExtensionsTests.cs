@@ -51,6 +51,25 @@ public class ZitadelHealthChecksExtensionsTests
     }
 
     [Fact]
+    public async Task CheckHealth_WhenZitadelIsNotReady_ReportsConfiguredFailureStatus()
+    {
+        var handler = new QueueHttpMessageHandler();
+        handler.EnqueueResponse(new HttpResponseMessage(HttpStatusCode.ServiceUnavailable));
+
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddHealthChecks().AddZitadel("https://example.com", failureStatus: HealthStatus.Degraded);
+        services.ConfigureHttpClientDefaults(client => client.ConfigurePrimaryHttpMessageHandler(() => handler));
+
+        await using var provider = services.BuildServiceProvider();
+        var healthChecks = provider.GetRequiredService<HealthCheckService>();
+
+        // The first check gets an error response, the second one an exception
+        Assert.Equal(HealthStatus.Degraded, (await healthChecks.CheckHealthAsync()).Status);
+        Assert.Equal(HealthStatus.Degraded, (await healthChecks.CheckHealthAsync()).Status);
+    }
+
+    [Fact]
     public async Task CheckHealth_WithNonHttpsAuthority_ReturnsUnhealthy()
     {
         var httpClientFactory = Substitute.For<IHttpClientFactory>();
