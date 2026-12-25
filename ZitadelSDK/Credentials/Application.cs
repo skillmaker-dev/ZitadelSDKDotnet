@@ -1,5 +1,3 @@
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using ZitadelSDK.Authentication;
 using ZitadelSDK.Internal;
@@ -64,32 +62,10 @@ public class Application
             "Authority",
             allowInsecureTransport);
 
-        var credentials = JwtSigningCredentialsFactory.CreateFromPem(Key, KeyId);
+        IEnumerable<Claim> userClaims = string.IsNullOrWhiteSpace(UserId)
+            ? []
+            : [new Claim("urn:zitadel:iam:user:id", UserId)];
 
-        var now = DateTime.UtcNow;
-
-        var claims = new List<Claim>
-        {
-            new(JwtRegisteredClaimNames.Sub, ClientId),
-            new(JwtRegisteredClaimNames.Iss, ClientId),
-            new(JwtRegisteredClaimNames.Aud, normalizedAuthority)
-        };
-
-        if (!string.IsNullOrWhiteSpace(UserId))
-        {
-            claims.Add(new Claim("urn:zitadel:iam:user:id", UserId));
-        }
-
-        var tokenDescriptor = new SecurityTokenDescriptor
-        {
-            Subject = new ClaimsIdentity(claims),
-            Expires = now.AddMinutes(5), // Short-lived assertion
-            IssuedAt = now,
-            SigningCredentials = credentials
-        };
-
-        var tokenHandler = new JwtSecurityTokenHandler();
-        var token = tokenHandler.CreateToken(tokenDescriptor);
-        return Task.FromResult(tokenHandler.WriteToken(token));
+        return Task.FromResult(JwtAssertionFactory.Create(ClientId, normalizedAuthority, Key, KeyId, userClaims));
     }
 }

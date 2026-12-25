@@ -1,9 +1,6 @@
 using Grpc.Core;
 using Microsoft.Extensions.Logging;
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
 using System.Net.Http.Json;
-using System.Security.Claims;
 using ZitadelSDK.Internal;
 
 namespace ZitadelSDK.Authentication;
@@ -19,9 +16,11 @@ public class JwtProfileCredentialProvider : IZitadelCredentialProvider
     private readonly string _authenticationScheme;
     private readonly bool _allowInsecureTransport;
 
+    private static readonly TimeSpan MaxRefreshMargin = TimeSpan.FromMinutes(5);
+
     // Token cache – access is guarded by _tokenLock for correctness
     private string? _cachedAccessToken;
-    private DateTime _tokenExpiration = DateTime.MinValue;
+    private DateTime _refreshTokenAt = DateTime.MinValue;
     private readonly SemaphoreSlim _tokenLock = new(1, 1);
 
     /// <summary>
@@ -96,7 +95,7 @@ public class JwtProfileCredentialProvider : IZitadelCredentialProvider
     {
         return CallCredentials.FromInterceptor(async (context, metadata) =>
         {
-            var accessToken = await GetAccessTokenAsync(authority);
+            var accessToken = await GetAccessTokenAsync(authority, context.CancellationToken);
             metadata.Add("Authorization", $"{_authenticationScheme} {accessToken}");
         });
     }
@@ -105,16 +104,15 @@ public class JwtProfileCredentialProvider : IZitadelCredentialProvider
     /// Gets an OAuth access token using JWT Profile authentication.
     /// Implements token caching and automatic refresh.
     /// </summary>
-    private async Task<string> GetAccessTokenAsync(string authority)
+    private async Task<string> GetAccessTokenAsync(string authority, CancellationToken cancellationToken)
     {
         // Always acquire the lock to guarantee thread-safe access to cache fields
-        await _tokenLock.WaitAsync();
+        await _tokenLock.WaitAsync(cancellationToken);
         try
         {
-            // Check if we have a valid cached token (with 5 minute buffer before expiration)
-            if (_cachedAccessToken != null && DateTime.UtcNow < _tokenExpiration.AddMinutes(-5))
+            if (_cachedAccessToken != null && DateTime.UtcNow < _refreshTokenAt)
             {
-                _logger.LogDebug("Using cached access token, expires at {Expiration}", _tokenExpiration);
+                _logger.LogDebug("Using cached access token, refreshing at {RefreshTokenAt}", _refreshTokenAt);
                 return _cachedAccessToken;
             }
 
@@ -124,7 +122,11 @@ public class JwtProfileCredentialProvider : IZitadelCredentialProvider
             var normalizedAuthority = NormalizeAuthority(authority);
             var tokenEndpoint = BuildTokenEndpoint(normalizedAuthority);
 
-            var jwtAssertion = GenerateJwtAssertion(normalizedAuthority);
+            var jwtAssertion = JwtAssertionFactory.Create(
+                _config.GetServiceAccountSubject(),
+                normalizedAuthority,
+                _config.Key,
+                _config.KeyId);
 
             // Step 2: Exchange JWT for OAuth access token
             var httpClient = _httpClientFactory.CreateClient();
@@ -136,11 +138,14 @@ public class JwtProfileCredentialProvider : IZitadelCredentialProvider
                 { "assertion", jwtAssertion }
             };
 
-            using var response = await httpClient.PostAsync(tokenEndpoint, new FormUrlEncodedContent(requestData));
+            using var response = await httpClient.PostAsync(
+                tokenEndpoint,
+                new FormUrlEncodedContent(requestData),
+                cancellationToken);
 
             if (!response.IsSuccessStatusCode)
             {
-                var errorBody = await response.Content.ReadAsStringAsync();
+                var errorBody = await response.Content.ReadAsStringAsync(cancellationToken);
                 _logger.LogWarning(
                     "Failed to obtain access token. Status: {StatusCode}, Error: {ErrorBody}",
                     response.StatusCode, errorBody);
@@ -148,7 +153,7 @@ public class JwtProfileCredentialProvider : IZitadelCredentialProvider
                     $"Failed to obtain access token from ZITADEL. Status: {response.StatusCode}.");
             }
 
-            var tokenResponse = await response.Content.ReadFromJsonAsync<TokenResponse>();
+            var tokenResponse = await response.Content.ReadFromJsonAsync<TokenResponse>(cancellationToken);
 
             if (tokenResponse?.AccessToken == null)
             {
@@ -160,15 +165,18 @@ public class JwtProfileCredentialProvider : IZitadelCredentialProvider
                 throw new InvalidOperationException($"Unsupported token type '{tokenResponse.TokenType}'. Expected 'Bearer'.");
             }
 
-            // Cache the token
+            // Refresh 5 minutes before expiration, or sooner for tokens that are only valid for a short time
+            var lifetime = TimeSpan.FromSeconds(tokenResponse.ExpiresIn);
+            var refreshMargin = TimeSpan.FromTicks(Math.Min(MaxRefreshMargin.Ticks, lifetime.Ticks / 5));
+
             _cachedAccessToken = tokenResponse.AccessToken;
-            _tokenExpiration = DateTime.UtcNow.AddSeconds(tokenResponse.ExpiresIn);
+            _refreshTokenAt = DateTime.UtcNow + lifetime - refreshMargin;
 
             _logger.LogInformation("Successfully obtained access token, expires in {ExpiresIn} seconds", tokenResponse.ExpiresIn);
 
             return _cachedAccessToken;
         }
-        catch (Exception ex)
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
             _logger.LogError(ex, "Error obtaining access token");
             throw;
@@ -177,39 +185,6 @@ public class JwtProfileCredentialProvider : IZitadelCredentialProvider
         {
             _tokenLock.Release();
         }
-    }
-
-    /// <summary>
-    /// Generates a JWT assertion for JWT Profile authentication.
-    /// This is the signed JWT that will be exchanged for an access token.
-    /// </summary>
-    private string GenerateJwtAssertion(string authority)
-    {
-        var credentials = JwtSigningCredentialsFactory.CreateFromPem(_config.Key, _config.KeyId);
-
-        var now = DateTime.UtcNow;
-        var subject = _config.GetServiceAccountSubject();
-
-        var claims = new List<Claim>
-        {
-            new(JwtRegisteredClaimNames.Sub, subject),
-            new(JwtRegisteredClaimNames.Iss, subject),
-            new(JwtRegisteredClaimNames.Aud, authority),
-            new(JwtRegisteredClaimNames.Iat, new DateTimeOffset(now).ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64),
-            new(JwtRegisteredClaimNames.Exp, new DateTimeOffset(now.AddMinutes(5)).ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64)
-        };
-
-        var tokenDescriptor = new SecurityTokenDescriptor
-        {
-            Subject = new ClaimsIdentity(claims),
-            Expires = now.AddMinutes(5), // Short-lived assertion
-            IssuedAt = now,
-            SigningCredentials = credentials
-        };
-
-        var tokenHandler = new JwtSecurityTokenHandler();
-        var token = tokenHandler.CreateToken(tokenDescriptor);
-        return tokenHandler.WriteToken(token);
     }
 
     private string NormalizeAuthority(string authority)

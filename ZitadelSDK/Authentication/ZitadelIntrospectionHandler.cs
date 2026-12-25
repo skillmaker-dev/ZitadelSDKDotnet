@@ -50,10 +50,11 @@ internal sealed class ZitadelIntrospectionHandler(
         if (Options.EnableCaching)
         {
             if (_memoryCache.TryGetValue<AuthenticationTicket>(cacheKey, out var cachedTicket)
-                && !(cachedTicket!.Properties.ExpiresUtc <= TimeProvider.GetUtcNow()))
+                && cachedTicket!.AuthenticationScheme == Scheme.Name
+                && !(cachedTicket.Properties.ExpiresUtc <= TimeProvider.GetUtcNow()))
             {
                 Logger.LogDebug("Introspection: Cache hit for token.");
-                return AuthenticateResult.Success(cachedTicket);
+                return AuthenticateResult.Success(cachedTicket.Clone());
             }
 
             Logger.LogInformation("Introspection: Cache miss. Calling introspection endpoint. Authority={Authority}, JwtProfile={HasJwtProfile}, ClientId={ClientId}",
@@ -155,7 +156,13 @@ internal sealed class ZitadelIntrospectionHandler(
             return;
         }
 
-        _memoryCache.Set(cacheKey, ticket, cacheDuration);
+        // Cache a copy, so changes made to the principal during a request do not leak into other requests
+        _memoryCache.Set(cacheKey, ticket.Clone(), new MemoryCacheEntryOptions
+        {
+            AbsoluteExpirationRelativeToNow = cacheDuration,
+            // Required when the application sets a size limit on its memory cache
+            Size = 1
+        });
         Logger.LogDebug("Introspection: Result cached for {CacheDuration}.", cacheDuration);
     }
 
@@ -396,8 +403,9 @@ internal sealed class ZitadelIntrospectionHandler(
             return Options.CacheKeyGenerator(token);
         }
 
-        var hashedToken = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
-        return $"{Options.CacheKeyPrefix}{hashedToken}";
+        // Each scheme can introspect as a different API, so a result is only valid for the scheme that requested it
+        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{Scheme.Name}\n{token}")));
+        return $"{Options.CacheKeyPrefix}{hash}";
     }
 
     private static string? RetrieveTokenFromAuthorizationHeader(HttpRequest request)

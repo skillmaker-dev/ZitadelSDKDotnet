@@ -51,6 +51,8 @@ public class ZitadelHealthCheck : IHealthCheck
         HealthCheckContext context,
         CancellationToken cancellationToken = default)
     {
+        var failureStatus = context.Registration?.FailureStatus ?? HealthStatus.Unhealthy;
+
         try
         {
             using var client = _httpClientFactory.CreateClient();
@@ -66,25 +68,29 @@ public class ZitadelHealthCheck : IHealthCheck
             }
             else
             {
-                return HealthCheckResult.Unhealthy(
+                return new HealthCheckResult(
+                    failureStatus,
                     $"ZITADEL service returned unhealthy status: {response.StatusCode}");
             }
         }
         catch (HttpRequestException ex)
         {
-            return HealthCheckResult.Unhealthy(
+            return new HealthCheckResult(
+                failureStatus,
                 "Unable to connect to ZITADEL service",
                 exception: ex);
         }
         catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
         {
-            return HealthCheckResult.Unhealthy(
+            return new HealthCheckResult(
+                failureStatus,
                 "ZITADEL health check timed out",
                 exception: ex);
         }
         catch (Exception ex)
         {
-            return HealthCheckResult.Unhealthy(
+            return new HealthCheckResult(
+                failureStatus,
                 "Unexpected error during ZITADEL health check",
                 exception: ex);
         }

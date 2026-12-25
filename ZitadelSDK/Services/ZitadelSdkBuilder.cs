@@ -41,6 +41,12 @@ public class ZitadelSdkBuilder
                 "JWT Profile configuration is invalid. KeyId, Key, and UserId (or AppId/ClientId) are required.");
         }
 
+        if (!JwtAssertionFactory.IsValidKey(jwtConfig.Key))
+        {
+            throw new InvalidOperationException(
+                "JWT Profile configuration is invalid. Key must be an RSA private key in PEM format.");
+        }
+
         // Register the credential provider as a singleton
         ReplaceCredentialProvider(sp =>
         {

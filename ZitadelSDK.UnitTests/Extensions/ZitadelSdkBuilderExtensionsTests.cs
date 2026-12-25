@@ -135,6 +135,22 @@ public class ZitadelSdkBuilderExtensionsTests
     }
 
     [Fact]
+    public void WithJwtAuth_InvalidKey_ThrowsAtRegistration()
+    {
+        var builder = new ServiceCollection().AddZitadelSdk(options => options.Authority = "https://example.com");
+
+        var exception = Assert.Throws<InvalidOperationException>(() => builder.WithJwtAuth(config =>
+        {
+            config.KeyId = "key-id";
+            config.Key = "not-a-key";
+            config.UserId = "user-id";
+        }));
+
+        Assert.Contains("RSA private key", exception.Message);
+        Assert.DoesNotContain("not-a-key", exception.ToString());
+    }
+
+    [Fact]
     public void WithJwtAuth_MissingSection_Throws()
     {
         // Arrange

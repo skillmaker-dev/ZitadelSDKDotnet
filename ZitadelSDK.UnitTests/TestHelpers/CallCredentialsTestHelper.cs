@@ -4,13 +4,15 @@ namespace ZitadelSDK.UnitTests.TestHelpers;
 
 internal static class CallCredentialsTestHelper
 {
-    public static async Task<Metadata> InvokeAsync(CallCredentials credentials)
+    public static async Task<Metadata> InvokeAsync(
+        CallCredentials credentials,
+        CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(credentials);
 
         var metadata = new Metadata();
         var interceptor = ExtractInterceptor(credentials);
-        var context = new AuthInterceptorContext("service", "method");
+        var context = new AuthInterceptorContext("service", "method", cancellationToken);
 
         await interceptor(context, metadata).ConfigureAwait(false);
         return metadata;

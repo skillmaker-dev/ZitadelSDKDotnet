@@ -83,6 +83,45 @@ public class JwtProfileCredentialProviderTests
     }
 
     [Fact]
+    public async Task CreateCallCredentials_ReusesShortLivedToken()
+    {
+        var handler = new QueueHttpMessageHandler();
+        handler.EnqueueResponse(CreateTokenResponse("token-1", expiresIn: 240));
+
+        var credentials = CreateProvider(handler).CreateCallCredentials("https://example.com");
+
+        await CallCredentialsTestHelper.InvokeAsync(credentials);
+        await CallCredentialsTestHelper.InvokeAsync(credentials);
+
+        Assert.Equal(1, handler.CallCount);
+    }
+
+    [Fact]
+    public async Task CreateCallCredentials_WhenCallIsCancelled_StopsTokenRequestAndAllowsTheNextOne()
+    {
+        var handler = new HangOnceHttpMessageHandler(CreateTokenResponse("token-1", expiresIn: 3600));
+        var credentials = CreateProvider(handler).CreateCallCredentials("https://example.com");
+        using var cancellation = new CancellationTokenSource();
+
+        var cancelledCall = CallCredentialsTestHelper.InvokeAsync(credentials, cancellation.Token);
+        await cancellation.CancelAsync();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => cancelledCall.WaitAsync(TimeSpan.FromSeconds(5)));
+
+        var metadata = await CallCredentialsTestHelper.InvokeAsync(credentials).WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal("Bearer token-1", Assert.Single(metadata).Value);
+    }
+
+    [Fact]
+    public async Task JwtProfileConfig_GetSignedJwtAsync_AcceptsKeyWithEscapedLineBreaks()
+    {
+        var config = CreateConfig();
+        config.Key = config.Key.ReplaceLineEndings("\\n");
+
+        Assert.NotEmpty(await config.GetSignedJwtAsync("https://example.com"));
+    }
+
+    [Fact]
     public async Task CreateCallCredentials_InvalidAuthority_Throws()
     {
         // Arrange
@@ -233,6 +272,18 @@ public class JwtProfileCredentialProviderTests
 
         Assert.Equal("http://example.com", jwt.Audiences.Single());
     }
+
+    private static JwtProfileCredentialProvider CreateProvider(HttpMessageHandler handler)
+    {
+        var httpClientFactory = Substitute.For<IHttpClientFactory>();
+        httpClientFactory.CreateClient(Arg.Any<string>()).Returns(_ => new HttpClient(handler, disposeHandler: false));
+
+        return new JwtProfileCredentialProvider(
+            CreateConfig(),
+            httpClientFactory,
+            Substitute.For<ILogger<JwtProfileCredentialProvider>>());
+    }
+
     private static JwtProfileConfig CreateConfig()
     {
         return new JwtProfileConfig
@@ -261,4 +312,19 @@ public class JwtProfileCredentialProviderTests
         };
     }
 
+    private sealed class HangOnceHttpMessageHandler(HttpResponseMessage response) : HttpMessageHandler
+    {
+        private bool _hasHung;
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            if (!_hasHung)
+            {
+                _hasHung = true;
+                await Task.Delay(Timeout.Infinite, cancellationToken);
+            }
+
+            return response;
+        }
+    }
 }

@@ -46,53 +46,8 @@ public static class ZitadelAuthenticationExtensions
 
         return builder.AddScheme<ZitadelIntrospectionOptions, ZitadelIntrospectionHandler>(authenticationScheme, options =>
         {
-            // Create ZITADEL-specific options with defaults
-            var zitadelOptions = new ZitadelIntrospectionOptions
-            {
-                ClientCredentialStyle = ClientCredentialStyle.AuthorizationHeader,
-                AuthorizationHeaderStyle = BasicAuthenticationHeaderStyle.Rfc6749,
-                RoleClaimType = ZitadelClaimTypes.Role
-            };
-
-            // Apply user configuration
-            configureOptions?.Invoke(zitadelOptions);
-
-            // Validate required options
-            if (string.IsNullOrWhiteSpace(zitadelOptions.Authority))
-            {
-                throw new InvalidOperationException("ZITADEL Authority must be configured.");
-            }
-
-            options.Authority = zitadelOptions.Authority;
-            options.AuthenticationType = zitadelOptions.AuthenticationType;
-            options.AllowInsecureTransport = zitadelOptions.AllowInsecureTransport;
-            options.CacheDuration = zitadelOptions.CacheDuration;
-            options.ClientId = zitadelOptions.ClientId;
-            options.ClientSecret = zitadelOptions.ClientSecret;
-            options.IntrospectionEndpoint = zitadelOptions.IntrospectionEndpoint;
-            options.SaveToken = zitadelOptions.SaveToken;
-            options.TokenRetriever = zitadelOptions.TokenRetriever;
-            options.AuthorizationHeaderStyle = zitadelOptions.AuthorizationHeaderStyle;
-            options.CacheKeyGenerator = zitadelOptions.CacheKeyGenerator;
-            options.CacheKeyPrefix = zitadelOptions.CacheKeyPrefix;
-            options.ClientCredentialStyle = zitadelOptions.ClientCredentialStyle;
-            options.NameClaimType = zitadelOptions.NameClaimType;
-            options.RoleClaimType = zitadelOptions.RoleClaimType;
-            options.TokenTypeHint = zitadelOptions.TokenTypeHint;
-            options.SkipTokensWithDots = zitadelOptions.SkipTokensWithDots;
-            options.InactiveTokenRetryCount = zitadelOptions.InactiveTokenRetryCount;
-            options.InactiveTokenRetryDelay = zitadelOptions.InactiveTokenRetryDelay;
-            options.ClaimsIssuer = zitadelOptions.ClaimsIssuer;
-            options.ForwardAuthenticate = zitadelOptions.ForwardAuthenticate;
-            options.ForwardChallenge = zitadelOptions.ForwardChallenge;
-            options.ForwardDefault = zitadelOptions.ForwardDefault;
-            options.ForwardForbid = zitadelOptions.ForwardForbid;
-            options.ForwardDefaultSelector = zitadelOptions.ForwardDefaultSelector;
-            options.ForwardSignIn = zitadelOptions.ForwardSignIn;
-            options.ForwardSignOut = zitadelOptions.ForwardSignOut;
-            options.EnableCaching = zitadelOptions.EnableCaching;
-            options.Events = zitadelOptions.Events;
-            options.JwtProfile = zitadelOptions.JwtProfile;
+            options.RoleClaimType = ZitadelClaimTypes.Role;
+            configureOptions?.Invoke(options);
 
             // Configure role claim transformation
             var previousOnTokenValidated = options.Events.OnTokenValidated;
